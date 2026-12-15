@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>เข้าสู่ระบบ / สมัครสมาชิก</title>
+<meta name="claude:search" content="หน้าเข้าสู่ระบบและสมัครสมาชิกภาษาไทย มีแท็บสลับระหว่าง Login กับ Sign up ฟอร์มอีเมลและรหัสผ่าน และหน้าต้อนรับหลังเข้าสู่ระบบ ธีมสีเขียวน้ำทะเล รองรับโหมดมืด มีจุดคอมเมนต์ไว้ใส่ชื่อและโลโก้ของแอป">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#EDF3F2; --surface:#FFFFFF; --brand:#0E4F52; --brand-ink:#E6F4F2;
+  --ink:#13292B; --muted:#587274; --line:#C3D5D3;
+  --accent:#0E6B6F; --accent-ink:#FFFFFF; --danger:#B4283C;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0C1819; --surface:#122426; --brand:#0A3C3F; --brand-ink:#E4F0EE;
+    --ink:#E4F0EE; --muted:#92AFAC; --line:#254043;
+    --accent:#4FC1BC; --accent-ink:#062022; --danger:#FF8A98;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0C1819; --surface:#122426; --brand:#0A3C3F; --brand-ink:#E4F0EE;
+  --ink:#E4F0EE; --muted:#92AFAC; --line:#254043;
+  --accent:#4FC1BC; --accent-ink:#062022; --danger:#FF8A98;
+  color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{
+  margin:0; min-height:100vh; background:var(--bg); color:var(--ink);
+  font:400 16px/1.6 "IBM Plex Sans Thai","Noto Sans Thai","Sarabun",system-ui,sans-serif;
+}
+.shell{min-height:100vh; display:grid; grid-template-columns:minmax(280px,5fr) 7fr}
+.brand{
+  background:var(--brand); color:var(--brand-ink);
+  padding:48px; display:flex; flex-direction:column; justify-content:space-between; gap:32px;
+}
+.logo{width:56px; height:56px; display:block}
+.brand h1{margin:20px 0 8px; font-size:2rem; line-height:1.25; font-weight:700}
+.brand p{margin:0; max-width:32ch; opacity:.85}
+.brand small{opacity:.7}
+.main{display:flex; align-items:center; justify-content:center; padding:32px 24px}
+.panel{width:100%; max-width:400px}
+[hidden]{display:none !important}
+
+.tabs{display:flex; gap:24px; border-bottom:1px solid var(--line); margin-bottom:28px}
+.tab{
+  appearance:none; background:none; border:0; padding:10px 0; margin-bottom:-1px;
+  font:inherit; font-weight:500; color:var(--muted); cursor:pointer;
+  border-bottom:2px solid transparent;
+}
+.tab[aria-selected="true"]{color:var(--ink); border-bottom-color:var(--accent)}
+h2{margin:0 0 4px; font-size:1.5rem; line-height:1.3}
+.sub{margin:0 0 24px; color:var(--muted)}
+label{display:block; margin:0 0 6px; font-weight:500; font-size:.95rem}
+.field{margin-bottom:18px}
+.input-wrap{position:relative}
+input{
+  width:100%; padding:12px 14px; font:inherit; color:var(--ink);
+  background:var(--surface); border:1px solid var(--line); border-radius:8px;
+}
+input.pw{padding-right:72px}
+input[aria-invalid="true"]{border-color:var(--danger)}
+.toggle{
+  position:absolute; right:6px; top:50%; transform:translateY(-50%);
+  background:none; border:0; padding:6px 8px; font:inherit; font-size:.875rem;
+  color:var(--accent); cursor:pointer; border-radius:6px;
+}
+.err{margin:6px 0 0; font-size:.875rem; color:var(--danger); min-height:0}
+.form-err{margin:0 0 16px; padding:10px 12px; border-radius:8px; font-size:.95rem;
+  color:var(--danger); border:1px solid var(--danger)}
+.btn{
+  width:100%; padding:13px 16px; font:inherit; font-weight:600; cursor:pointer;
+  background:var(--accent); color:var(--accent-ink); border:0; border-radius:8px;
+  transition:filter .15s;
+}
+.btn:hover{filter:brightness(1.08)}
+.btn[disabled]{opacity:.6; cursor:wait}
+.btn.ghost{background:transparent; color:var(--ink); border:1px solid var(--line); width:auto; padding:10px 18px}
+.switch{margin:20px 0 0; text-align:center; color:var(--muted); font-size:.95rem}
+.link{background:none; border:0; padding:0; font:inherit; color:var(--accent); font-weight:500; cursor:pointer; text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+.home{text-align:left}
+.home .email{color:var(--muted); margin:0 0 24px}
+.home .box{padding:16px; border:1px dashed var(--line); border-radius:8px; color:var(--muted); margin-bottom:24px}
+
+@media (max-width:760px){
+  .shell{grid-template-columns:1fr}
+  .brand{padding:24px; flex-direction:row; align-items:center; justify-content:flex-start; gap:16px}
+  .logo{width:44px; height:44px; flex:none}
+  .brand h1{margin:0; font-size:1.25rem}
+  .brand p,.brand small{display:none}
+  .brand .id{display:flex; align-items:center; gap:14px}
+  .main{align-items:flex-start; padding-top:28px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- ===== ฝั่งแบรนด์: ชื่อและโลโก้ของเว็บแอป ===== -->
+  <aside class="brand">
+    <div>
+      <div class="id">
+        <!-- TODO: ใส่โลโก้ตรงนี้
+             แทนที่ <svg> ด้านล่างด้วยโลโก้ของคุณ เช่น <img class="logo" src="data:image/png;base64,..." alt="โลโก้">
+             หมายเหตุ: หน้าที่เผยแพร่แล้วโหลดรูปจากเว็บภายนอกไม่ได้ ให้ฝังเป็น SVG หรือ data URI -->
+        <svg class="logo" viewBox="0 0 56 56" aria-hidden="true">
+          <rect width="56" height="56" rx="14" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/>
+          <circle cx="28" cy="28" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        <!-- TODO: ใส่ชื่อเว็บแอปตรงนี้ (แก้ที่ CONFIG.appName ในส่วน <script> ด้านล่าง ระบบจะเติมให้ทุกจุดอัตโนมัติ) -->
+        <h1 data-app-name>ชื่อเว็บแอป</h1>
+      </div>
+      <p data-tagline>คำโปรยสั้น ๆ ของแอปคุณ</p>
+    </div>
+    <small>© <span data-app-name>ชื่อเว็บแอป</span></small>
+  </aside>
+
+  <main class="main">
+    <!-- ===== ส่วนเข้าสู่ระบบ / สมัครสมาชิก ===== -->
+    <section class="panel" id="auth">
+      <div class="tabs" role="tablist" aria-label="เข้าสู่ระบบหรือสมัครสมาชิก">
+        <button class="tab" role="tab" id="tab-login" aria-selected="true" aria-controls="form-login">เข้าสู่ระบบ</button>
+        <button class="tab" role="tab" id="tab-signup" aria-selected="false" aria-controls="form-signup" tabindex="-1">สมัครสมาชิก</button>
+      </div>
+
+      <form id="form-login" role="tabpanel" aria-labelledby="tab-login" novalidate>
+        <h2>ยินดีต้อนรับกลับ</h2>
+        <p class="sub">เข้าสู่ระบบเพื่อใช้งานต่อ</p>
+        <div class="form-err" id="login-err" role="alert" hidden></div>
+        <div class="field">
+          <label for="login-email">อีเมล</label>
+          <input id="login-email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com">
+        </div>
+        <div class="field">
+          <label for="login-pw">รหัสผ่าน</label>
+          <div class="input-wrap">
+            <input class="pw" id="login-pw" type="password" autocomplete="current-password">
+            <button type="button" class="toggle" data-for="login-pw">แสดง</button>
+          </div>
+        </div>
+        <button class="btn" type="submit">เข้าสู่ระบบ</button>
+        <p class="switch">ยังไม่มีบัญชี? <button type="button" class="link" data-go="signup">สมัครสมาชิก</button></p>
+      </form>
+
+      <form id="form-signup" role="tabpanel" aria-labelledby="tab-signup" novalidate hidden>
+        <h2>สร้างบัญชีใหม่</h2>
+        <p class="sub">กรอกข้อมูลไม่กี่ช่อง แล้วเริ่มใช้งานได้ทันที</p>
+        <div class="form-err" id="signup-err" role="alert" hidden></div>
+        <div class="field">
+          <label for="su-name">ชื่อที่แสดง</label>
+          <input id="su-name" type="text" autocomplete="name">
+          <p class="err" id="su-name-e"></p>
+        </div>
+        <div class="field">
+          <label for="su-email">อีเมล</label>
+          <input id="su-email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com">
+          <p class="err" id="su-email-e"></p>
+        </div>
+        <div class="field">
+          <label for="su-pw">รหัสผ่าน (อย่างน้อย 8 ตัวอักษร)</label>
+          <div class="input-wrap">
+            <input class="pw" id="su-pw" type="password" autocomplete="new-password">
+            <button type="button" class="toggle" data-for="su-pw">แสดง</button>
+          </div>
+          <p class="err" id="su-pw-e"></p>
+        </div>
+        <div class="field">
+          <label for="su-pw2">ยืนยันรหัสผ่าน</label>
+          <input id="su-pw2" type="password" autocomplete="new-password">
+          <p class="err" id="su-pw2-e"></p>
+        </div>
+        <button class="btn" type="submit">สมัครสมาชิก</button>
+        <p class="switch">มีบัญชีอยู่แล้ว? <button type="button" class="link" data-go="login">เข้าสู่ระบบ</button></p>
+      </form>
+    </section>
+
+    <!-- ===== หน้าหลังเข้าสู่ระบบสำเร็จ ===== -->
+    <section class="panel home" id="home" hidden>
+      <h2>สวัสดี <span id="home-name"></span></h2>
+      <p class="email" id="home-email"></p>
+      <!-- TODO: ใส่เนื้อหาหลักของแอปคุณตรงนี้ -->
+      <div class="box">เข้าสู่ระบบสำเร็จแล้ว ส่วนนี้ไว้ใส่เนื้อหาของแอป</div>
+      <button class="btn ghost" id="logout" type="button">ออกจากระบบ</button>
+    </section>
+  </main>
+</div>
+
+<script>
+// ===== ตั้งค่าชื่อและโลโก้ของเว็บแอปที่นี่ =====
+const CONFIG = {
+  appName: "ชื่อเว็บแอป",          // TODO: ใส่ชื่อเว็บแอปของคุณ
+  tagline: "คำโปรยสั้น ๆ ของแอปคุณ" // TODO: แก้คำโปรย (หรือเว้นว่างเพื่อซ่อน)
+};
+
+document.querySelectorAll("[data-app-name]").forEach(function(el){ el.textContent = CONFIG.appName; });
+document.title = CONFIG.appName + " | เข้าสู่ระบบ";
+var tg = document.querySelector("[data-tagline]");
+if (CONFIG.tagline) tg.textContent = CONFIG.tagline; else tg.hidden = true;
+
+// ===== ที่เก็บข้อมูล (เก็บในเบราว์เซอร์นี้เท่านั้น) =====
+var mem = {};
+var store = {
+  get: function(k){ try { return localStorage.getItem(k); } catch(e){ return mem[k] === undefined ? null : mem[k]; } },
+  set: function(k,v){ try { localStorage.setItem(k,v); } catch(e){ mem[k] = v; } },
+  del: function(k){ try { localStorage.removeItem(k); } catch(e){ delete mem[k]; } }
+};
+function getUsers(){ try { return JSON.parse(store.get("app_users") || "[]"); } catch(e){ return []; } }
+function hex(buf){ return Array.from(new Uint8Array(buf)).map(function(b){ return b.toString(16).padStart(2,"0"); }).join(""); }
+function newSalt(){ return hex(crypto.getRandomValues(new Uint8Array(16))); }
+async function hashPw(pw, salt){
+  return hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(salt + pw)));
+}
+
+var $ = function(id){ return document.getElementById(id); };
+var emailOk = function(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); };
+
+// ===== สลับแท็บ =====
+function showTab(name){
+  var login = name === "login";
+  $("form-login").hidden = !login;
+  $("form-signup").hidden = login;
+  $("tab-login").setAttribute("aria-selected", login);
+  $("tab-signup").setAttribute("aria-selected", !login);
+  $("tab-login").tabIndex = login ? 0 : -1;
+  $("tab-signup").tabIndex = login ? -1 : 0;
+}
+$("tab-login").onclick = function(){ showTab("login"); };
+$("tab-signup").onclick = function(){ showTab("signup"); };
+document.querySelectorAll("[data-go]").forEach(function(b){
+  b.onclick = function(){ showTab(b.dataset.go); (b.dataset.go === "login" ? $("login-email") : $("su-name")).focus(); };
+});
+document.querySelector(".tabs").addEventListener("keydown", function(e){
+  if (e.key === "ArrowRight" || e.key === "ArrowLeft"){
+    var next = $("tab-login").getAttribute("aria-selected") === "true" ? "signup" : "login";
+    showTab(next); $("tab-" + next).focus();
+  }
+});
+
+// ===== แสดง/ซ่อนรหัสผ่าน =====
+document.querySelectorAll(".toggle").forEach(function(b){
+  b.onclick = function(){
+    var inp = $(b.dataset.for), show = inp.type === "password";
+    inp.type = show ? "text" : "password";
+    b.textContent = show ? "ซ่อน" : "แสดง";
+  };
+});
+
+// ===== แสดงหน้าตามสถานะการเข้าสู่ระบบ =====
+function render(){
+  var email = store.get("app_session");
+  var user = email && getUsers().find(function(u){ return u.email === email; });
+  $("auth").hidden = !!user;
+  $("home").hidden = !user;
+  if (user){ $("home-name").textContent = user.name; $("home-email").textContent = user.email; }
+}
+function setErr(id, msg){
+  var el = $(id); el.textContent = msg || ""; if (el.classList.contains("form-err")) el.hidden = !msg;
+}
+function mark(inputId, errId, msg){
+  $(inputId).setAttribute("aria-invalid", msg ? "true" : "false"); setErr(errId, msg); return !msg;
+}
+
+// ===== เข้าสู่ระบบ =====
+$("form-login").onsubmit = async function(e){
+  e.preventDefault(); setErr("login-err");
+  var email = $("login-email").value.trim().toLowerCase(), pw = $("login-pw").value;
+  if (!emailOk(email) || !pw){ setErr("login-err", "กรอกอีเมลและรหัสผ่านให้ครบ"); return; }
+  var user = getUsers().find(function(u){ return u.email === email; });
+  var ok = user && (await hashPw(pw, user.salt)) === user.hash;
+  if (!ok){ setErr("login-err", "อีเมลหรือรหัสผ่านไม่ถูกต้อง"); return; }
+  store.set("app_session", email); e.target.reset(); render();
+};
+
+// ===== สมัครสมาชิก =====
+$("form-signup").onsubmit = async function(e){
+  e.preventDefault(); setErr("signup-err");
+  var name = $("su-name").value.trim(), email = $("su-email").value.trim().toLowerCase();
+  var pw = $("su-pw").value, pw2 = $("su-pw2").value;
+  var a = mark("su-name", "su-name-e", name ? "" : "กรอกชื่อที่แสดง");
+  var b = mark("su-email", "su-email-e", emailOk(email) ? "" : "กรอกอีเมลให้ถูกต้อง เช่น you@example.com");
+  var c = mark("su-pw", "su-pw-e", pw.length >= 8 ? "" : "รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร");
+  var d = mark("su-pw2", "su-pw2-e", pw === pw2 ? "" : "รหัสผ่านไม่ตรงกัน");
+  if (!(a && b && c && d)) return;
+  var users = getUsers();
+  if (users.some(function(u){ return u.email === email; })){
+    setErr("signup-err", "อีเมลนี้สมัครสมาชิกแล้ว ลองเข้าสู่ระบบแทน"); return;
+  }
+  var salt = newSalt();
+  users.push({ name: name, email: email, salt: salt, hash: await hashPw(pw, salt) });
+  store.set("app_users", JSON.stringify(users));
+  store.set("app_session", email); e.target.reset(); render();
+};
+
+// ===== ออกจากระบบ =====
+$("logout").onclick = function(){ store.del("app_session"); showTab("login"); render(); };
+
+render();
+</script>
+</body>
+</html>
