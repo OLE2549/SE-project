@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>เลือกเครื่องซักผ้าที่ว่าง</title>
+<meta name="claude:search" content="หน้าเว็บเลือกเครื่องซักผ้าหมุนเหรียญในห้องซักรีดหรือหอพัก แสดงเครื่องที่ว่าง กำลังซัก และเสีย พร้อมเวลาที่เหลือ กรองตามขนาด เลือกโปรแกรมและจองเครื่อง หน้าตาเป็นผังห้องซักผ้าที่มีประตูเครื่องทรงกลม">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#eef4f5;--surface:#fff;--ink:#0f2a33;--muted:#5b7580;--line:#d3e0e3;
+  --free:#0e9f8e;--free-soft:#d6f3ee;--busy:#3b6fb6;--busy-soft:#dde8f7;--broken:#9a6b6b;--broken-soft:#efe3e3;--accent:#0f2a33;--onaccent:#fff;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0c1a1f;--surface:#132a31;--ink:#e6f1f3;--muted:#8fa9b1;--line:#24424b;
+  --free:#3fd1bd;--free-soft:#14403d;--busy:#7aa7e6;--busy-soft:#1b3050;--broken:#c99a9a;--broken-soft:#3a2a2a;--accent:#3fd1bd;--onaccent:#06201d;}}
+:root[data-theme="dark"]{
+  --bg:#0c1a1f;--surface:#132a31;--ink:#e6f1f3;--muted:#8fa9b1;--line:#24424b;
+  --free:#3fd1bd;--free-soft:#14403d;--busy:#7aa7e6;--busy-soft:#1b3050;--broken:#c99a9a;--broken-soft:#3a2a2a;--accent:#3fd1bd;--onaccent:#06201d;}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Thai",system-ui,sans-serif;line-height:1.5}
+main{max-width:880px;margin:0 auto;padding:24px 16px 150px}
+h1{font-size:clamp(28px,6vw,40px);line-height:1.15;margin:0 0 6px;font-weight:700}
+.sub{color:var(--muted);margin:0 0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{font:inherit;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 16px;cursor:pointer;min-height:44px}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--onaccent);border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--busy);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.m{font:inherit;color:inherit;text-align:center;background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:14px 10px 12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px}
+.m[disabled]{cursor:not-allowed;opacity:.85}
+.m.free{border-color:var(--free)}
+.m[aria-pressed="true"]{box-shadow:0 0 0 4px var(--free-soft);background:var(--free-soft)}
+.door{width:84px;height:84px;border-radius:50%;border:7px solid var(--line);display:grid;place-items:center;background:var(--bg)}
+.glass{width:100%;height:100%;border-radius:50%}
+.free .door{border-color:var(--free)}
+.free .glass{background:var(--free-soft)}
+.busy .glass{background:conic-gradient(var(--busy),var(--busy-soft),var(--busy));animation:spin 3s linear infinite}
+.broken .glass{background:var(--broken-soft)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.busy .glass{animation:none}}
+.id{font-weight:600}
+.size{color:var(--muted);font-size:14px}
+.st{font-size:14px;font-weight:600;border-radius:999px;padding:2px 12px}
+.free .st{background:var(--free-soft);color:var(--free)}
+.busy .st{background:var(--busy-soft);color:var(--busy)}
+.broken .st{background:var(--broken-soft);color:var(--broken)}
+.empty{grid-column:1/-1;padding:32px;text-align:center;color:var(--muted)}
+.panel{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:2px solid var(--line);padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px))}
+.panel .in{max-width:880px;margin:0 auto}
+.panel p{margin:0}
+.progs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.go{font:inherit;font-weight:600;width:100%;border:0;border-radius:12px;background:var(--accent);color:var(--onaccent);padding:12px;min-height:48px;cursor:pointer}
+.ok{background:var(--free-soft);border-radius:12px;padding:12px 14px;font-weight:500}
+</style>
+</head>
+<body>
+<main>
+  <h1>เครื่องซักผ้าที่ว่างตอนนี้</h1>
+  <p class="sub" id="count"></p>
+  <div class="chips" id="chips" role="group" aria-label="กรองเครื่อง"></div>
+  <div class="grid" id="grid"></div>
+</main>
+<div class="panel" id="panel" aria-live="polite"></div>
+<script>
+var PROGS=[{n:"ซักปกติ",min:45,p:{10:40,14:60}},{n:"ซักด่วน",min:25,p:{10:30,14:45}},{n:"ซักผ้าห่ม",min:60,p:{14:80}}];
+var M=[
+ {id:"A1",kg:10,s:"free"},{id:"A2",kg:10,s:"busy",t:12},{id:"A3",kg:10,s:"free"},{id:"A4",kg:10,s:"broken"},
+ {id:"B1",kg:10,s:"busy",t:31},{id:"B2",kg:10,s:"free"},{id:"B3",kg:14,s:"free"},{id:"B4",kg:14,s:"busy",t:5},
+ {id:"C1",kg:14,s:"busy",t:44},{id:"C2",kg:14,s:"free"},{id:"C3",kg:14,s:"busy",t:18},{id:"C4",kg:14,s:"free"}
+];
+var FILTERS=[["all","ทั้งหมด"],["free","ว่างเท่านั้น"],["10","10 กก."],["14","14 กก."]];
+var filter="free",sel=null,prog=0,done=null;
+var LBL={free:"ว่าง",busy:"กำลังซัก",broken:"เสีย"};
+function $(i){return document.getElementById(i)}
+function find(id){return M.filter(function(m){return m.id===id})[0]}
+function shown(){return M.filter(function(m){
+  if(filter==="free")return m.s==="free";
+  if(filter==="10")return m.kg===10;
+  if(filter==="14")return m.kg===14;
+  return true;});}
+function render(){
+  var free=M.filter(function(m){return m.s==="free"}).length;
+  $("count").textContent="ว่าง "+free+" จาก "+M.length+" เครื่อง";
+  $("chips").innerHTML=FILTERS.map(function(f){
+    return '<button class="chip" data-f="'+f[0]+'" aria-pressed="'+(filter===f[0])+'">'+f[1]+'</button>';}).join("");
+  var list=shown();
+  $("grid").innerHTML=list.length?list.map(function(m){
+    var free=m.s==="free";
+    var st=m.s==="busy"?"เหลือ "+m.t+" นาที":LBL[m.s];
+    return '<button class="m '+m.s+'" data-id="'+m.id+'"'+(free?' aria-pressed="'+(sel===m.id)+'"':' disabled')+
+      ' aria-label="เครื่อง '+m.id+' '+m.kg+' กิโลกรัม '+st+'">'+
+      '<span class="door"><span class="glass"></span></span>'+
+      '<span class="id">'+m.id+'</span><span class="size">'+m.kg+' กก.</span>'+
+      '<span class="st">'+st+'</span></button>';}).join(""):
+    '<div class="empty">ไม่มีเครื่องที่ตรงกับตัวกรองนี้ ลองเลือก “ทั้งหมด”</div>';
+  panel();
+}
+function panel(){
+  var el=$("panel");
+  if(done){el.innerHTML='<div class="in"><p class="ok">จองเครื่อง '+done.id+' แล้ว ('+done.prog+') ไปที่เครื่องและหยอดเหรียญภายใน 10 นาที</p></div>';return;}
+  var m=sel&&find(sel);
+  if(!m||m.s!=="free"){
+    var first=M.filter(function(x){return x.s==="free"})[0];
+    el.innerHTML='<div class="in"><p>'+(first?'แตะเครื่องที่ว่างเพื่อเลือก':'ตอนนี้ไม่มีเครื่องว่าง ลองใหม่อีกสักครู่')+'</p></div>';
+    return;}
+  var opts=PROGS.filter(function(p){return p.p[m.kg]});
+  if(!opts[prog])prog=0;
+  var p=opts[prog];
+  el.innerHTML='<div class="in"><p><b>เครื่อง '+m.id+'</b> · '+m.kg+' กก.</p><div class="progs">'+
+    opts.map(function(o,i){return '<button class="chip" data-p="'+i+'" aria-pressed="'+(i===prog)+'">'+o.n+' '+o.min+' นาที · '+o.p[m.kg]+' บาท</button>';}).join("")+
+    '</div><button class="go" id="go">จองเครื่อง '+m.id+' ('+p.p[m.kg]+' บาท)</button></div>';
+}
+document.addEventListener("click",function(e){
+  var t=e.target.closest("button");if(!t)return;
+  if(t.dataset.f){filter=t.dataset.f;render();}
+  else if(t.dataset.id){sel=t.dataset.id;prog=0;done=null;render();}
+  else if(t.dataset.p){prog=+t.dataset.p;panel();}
+  else if(t.id==="go"){
+    var m=find(sel),p=PROGS.filter(function(o){return o.p[m.kg]})[prog];
+    m.s="busy";m.t=p.min;done={id:m.id,prog:p.n};sel=null;render();
+  }
+});
+setInterval(function(){
+  M.forEach(function(m){if(m.s==="busy"){m.t--;if(m.t<=0){m.s="free";delete m.t;}}});
+  render();
+},60000);
+render();
+</script>
+</body>
+</html>
