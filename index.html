@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wash Station</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: #263747;
+            background-color: #f5f7fa;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e0e5ea;
+        }
+
+        .navbar {
+            max-width: 1060px;
+            margin: auto;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            color: #2878b4;
+            font-size: 23px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        nav a {
+            color: #263747;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #2878b4;
+        }
+
+        main {
+            width: 92%;
+            max-width: 1012px;
+            margin: 32px auto;
+        }
+
+        .hero {
+            background-color: #e2eff9;
+            border-radius: 12px;
+            padding: 50px 35px;
+        }
+
+        h1 {
+            margin: 0;
+            color: #225985;
+            font-size: 36px;
+            line-height: 1.35;
+        }
+
+        .hero p {
+            max-width: 580px;
+            margin: 14px 0 24px;
+        }
+
+        .button {
+            display: inline-block;
+            background-color: #2878b4;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+        }
+
+        .button:hover {
+            background-color: #1f6295;
+        }
+
+        section {
+            margin-bottom: 32px;
+        }
+
+        h2 {
+            margin: 0 0 15px;
+            font-size: 23px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .card {
+            background-color: #ffffff;
+            border: 1px solid #e0e5ea;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .card h3 {
+            margin: 12px 0 5px;
+            font-size: 18px;
+        }
+
+        .card p {
+            margin: 5px 0;
+            color: #5b6875;
+            font-size: 14px;
+        }
+
+        .machine-picture {
+            width: 76px;
+            height: 88px;
+            border: 2px solid #a5b9ca;
+            border-radius: 8px;
+            background-color: #edf5fa;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+
+        .machine-picture::before {
+            content: "";
+            display: block;
+            width: 10px;
+            height: 5px;
+            background: #91abc2;
+            border-radius: 2px;
+            margin-bottom: 13px;
+            box-shadow: 15px 0 #91abc2;
+        }
+
+        .machine-picture::after {
+            content: "";
+            display: block;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            border: 4px solid #91abc2;
+            background: #c6deee;
+        }
+
+        .status {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 4px 10px;
+            font-size: 13px;
+            border-radius: 5px;
+        }
+
+        .available {
+            color: #17683c;
+            background-color: #e0f5e8;
+        }
+
+        .busy {
+            color: #8e5a12;
+            background-color: #fff0d5;
+        }
+
+        .contact {
+            background-color: white;
+            padding: 24px;
+            border: 1px solid #e0e5ea;
+            border-radius: 10px;
+        }
+
+        .contact p {
+            margin: 4px 0;
+        }
+
+        footer {
+            background-color: #ffffff;
+            border-top: 1px solid #e0e5ea;
+            text-align: center;
+            padding: 18px;
+            color: #697784;
+            font-size: 14px;
+        }
+
+        @media (max-width: 650px) {
+            .navbar {
+                padding: 14px 16px;
+            }
+
+            nav a {
+                margin-left: 0;
+                margin-right: 12px;
+            }
+
+            .hero {
+                padding: 32px 22px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <a href="#" class="logo">Wash Station</a>
+            <nav>
+                <a href="#">หน้าแรก</a>
+                <a href="#machines">เครื่องซักผ้า</a>
+                <a href="#services">บริการ</a>
+                <a href="#contact">ติดต่อเรา</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- แนะนำร้าน -->
+        <section class="hero">
+            <h1>ซักผ้าสะดวก<br>ไม่ต้องเสียเวลารอ</h1>
+            <p>ตรวจสอบเครื่องซักผ้าที่ว่างและดูรายละเอียดบริการของร้าน
+                ก่อนเดินทางมาใช้บริการ</p>
+            <a href="#machines" class="button">ดูเครื่องซักผ้าที่ว่าง</a>
+        </section>
+
+        <!-- สถานะเครื่องซักผ้าตัวอย่าง -->
+        <section id="machines">
+            <h2>สถานะเครื่องซักผ้า</h2>
+            <div class="cards">
+                <div class="card">
+                    <div class="machine-picture" aria-hidden="true"></div>
+                    <h3>เครื่องซักผ้า 01</h3>
+                    <p>ขนาด 10 กิโลกรัม</p>
+                    <p>40 บาท / รอบ</p>
+                    <span class="status available">ว่าง</span>
+                </div>
+
+                <div class="card">
+                    <div class="machine-picture" aria-hidden="true"></div>
+                    <h3>เครื่องซักผ้า 02</h3>
+                    <p>ขนาด 10 กิโลกรัม</p>
+                    <p>40 บาท / รอบ</p>
+                    <span class="status busy">กำลังใช้งาน</span>
+                </div>
+
+                <div class="card">
+                    <div class="machine-picture" aria-hidden="true"></div>
+                    <h3>เครื่องซักผ้า 03</h3>
+                    <p>ขนาด 15 กิโลกรัม</p>
+                    <p>60 บาท / รอบ</p>
+                    <span class="status available">ว่าง</span>
+                </div>
+            </div>
+            <p style="font-size: 13px; color: #697784;">* ข้อมูลสถานะเครื่องและราคาเป็นข้อมูลตัวอย่าง</p>
+        </section>
+
+        <!-- บริการของร้าน -->
+        <section id="services">
+            <h2>บริการของเรา</h2>
+            <div class="cards">
+                <div class="card">
+                    <h3>ซักผ้า</h3>
+                    <p>เครื่องซักผ้าหลายขนาด</p>
+                    <p>เริ่มต้น 40 บาท</p>
+                </div>
+
+                <div class="card">
+                    <h3>อบผ้า</h3>
+                    <p>อบผ้าให้แห้งพร้อมใช้งาน</p>
+                    <p>เริ่มต้น 30 บาท</p>
+                </div>
+
+                <div class="card">
+                    <h3>จำหน่ายน้ำยาซักผ้า</h3>
+                    <p>น้ำยาซักผ้าและน้ำยาปรับผ้านุ่ม</p>
+                    <p>เริ่มต้น 10 บาท</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ข้อมูลติดต่อ -->
+        <section id="contact" class="contact">
+            <h2>ติดต่อเรา</h2>
+            <p>เปิดให้บริการทุกวัน 08.00 - 22.00 น.</p>
+            <p>โทรศัพท์: 0XX-XXX-XXXX</p>
+        </section>
+    </main>
+
+    <footer>Wash Station</footer>
+</body>
+</html>
