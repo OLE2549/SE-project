@@ -1,309 +1,1351 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>เข้าสู่ระบบ / สมัครสมาชิก</title>
-<meta name="claude:search" content="หน้าเข้าสู่ระบบและสมัครสมาชิกภาษาไทย มีแท็บสลับระหว่าง Login กับ Sign up ฟอร์มอีเมลและรหัสผ่าน และหน้าต้อนรับหลังเข้าสู่ระบบ ธีมสีเขียวน้ำทะเล รองรับโหมดมืด มีจุดคอมเมนต์ไว้ใส่ชื่อและโลโก้ของแอป">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
-<style>
-:root{
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
-  --bg:#EDF3F2; --surface:#FFFFFF; --brand:#0E4F52; --brand-ink:#E6F4F2;
-  --ink:#13292B; --muted:#587274; --line:#C3D5D3;
-  --accent:#0E6B6F; --accent-ink:#FFFFFF; --danger:#B4283C;
-  color-scheme:light;
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#0C1819; --surface:#122426; --brand:#0A3C3F; --brand-ink:#E4F0EE;
-    --ink:#E4F0EE; --muted:#92AFAC; --line:#254043;
-    --accent:#4FC1BC; --accent-ink:#062022; --danger:#FF8A98;
-    color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0C1819; --surface:#122426; --brand:#0A3C3F; --brand-ink:#E4F0EE;
-  --ink:#E4F0EE; --muted:#92AFAC; --line:#254043;
-  --accent:#4FC1BC; --accent-ink:#062022; --danger:#FF8A98;
-  color-scheme:dark;
-}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*,*::before,*::after{box-sizing:inherit}
-body{
-  margin:0; min-height:100vh; background:var(--bg); color:var(--ink);
-  font:400 16px/1.6 "IBM Plex Sans Thai","Noto Sans Thai","Sarabun",system-ui,sans-serif;
-}
-.shell{min-height:100vh; display:grid; grid-template-columns:minmax(280px,5fr) 7fr}
-.brand{
-  background:var(--brand); color:var(--brand-ink);
-  padding:48px; display:flex; flex-direction:column; justify-content:space-between; gap:32px;
-}
-.logo{width:56px; height:56px; display:block}
-.brand h1{margin:20px 0 8px; font-size:2rem; line-height:1.25; font-weight:700}
-.brand p{margin:0; max-width:32ch; opacity:.85}
-.brand small{opacity:.7}
-.main{display:flex; align-items:center; justify-content:center; padding:32px 24px}
-.panel{width:100%; max-width:400px}
-[hidden]{display:none !important}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WashTrack — ระบบเลือกเครื่องซักผ้าและแจ้งเตือนอัตโนมัติ</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: IBM Plex Sans Thai -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'media',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"IBM Plex Sans Thai"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            tealbrand: {
+              dark: '#0E4F52',
+              mid: '#0E6B6F',
+              light: '#14888C',
+              soft: '#E6F4F4',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg-page: #f2f7f7;
+      --bg-card: #ffffff;
+      --bg-subtle: #e8f1f1;
+      --text-main: #0f2425;
+      --text-muted: #526e70;
+      --border-color: #d2e3e4;
+      --brand-dark: #0E4F52;
+      --brand-mid: #0E6B6F;
+      --brand-accent: #149196;
+    }
 
-.tabs{display:flex; gap:24px; border-bottom:1px solid var(--line); margin-bottom:28px}
-.tab{
-  appearance:none; background:none; border:0; padding:10px 0; margin-bottom:-1px;
-  font:inherit; font-weight:500; color:var(--muted); cursor:pointer;
-  border-bottom:2px solid transparent;
-}
-.tab[aria-selected="true"]{color:var(--ink); border-bottom-color:var(--accent)}
-h2{margin:0 0 4px; font-size:1.5rem; line-height:1.3}
-.sub{margin:0 0 24px; color:var(--muted)}
-label{display:block; margin:0 0 6px; font-weight:500; font-size:.95rem}
-.field{margin-bottom:18px}
-.input-wrap{position:relative}
-input{
-  width:100%; padding:12px 14px; font:inherit; color:var(--ink);
-  background:var(--surface); border:1px solid var(--line); border-radius:8px;
-}
-input.pw{padding-right:72px}
-input[aria-invalid="true"]{border-color:var(--danger)}
-.toggle{
-  position:absolute; right:6px; top:50%; transform:translateY(-50%);
-  background:none; border:0; padding:6px 8px; font:inherit; font-size:.875rem;
-  color:var(--accent); cursor:pointer; border-radius:6px;
-}
-.err{margin:6px 0 0; font-size:.875rem; color:var(--danger); min-height:0}
-.form-err{margin:0 0 16px; padding:10px 12px; border-radius:8px; font-size:.95rem;
-  color:var(--danger); border:1px solid var(--danger)}
-.btn{
-  width:100%; padding:13px 16px; font:inherit; font-weight:600; cursor:pointer;
-  background:var(--accent); color:var(--accent-ink); border:0; border-radius:8px;
-  transition:filter .15s;
-}
-.btn:hover{filter:brightness(1.08)}
-.btn[disabled]{opacity:.6; cursor:wait}
-.btn.ghost{background:transparent; color:var(--ink); border:1px solid var(--line); width:auto; padding:10px 18px}
-.switch{margin:20px 0 0; text-align:center; color:var(--muted); font-size:.95rem}
-.link{background:none; border:0; padding:0; font:inherit; color:var(--accent); font-weight:500; cursor:pointer; text-decoration:underline}
-:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
-.home{text-align:left}
-.home .email{color:var(--muted); margin:0 0 24px}
-.home .box{padding:16px; border:1px dashed var(--line); border-radius:8px; color:var(--muted); margin-bottom:24px}
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-page: #0a1415;
+        --bg-card: #112022;
+        --bg-subtle: #182c2f;
+        --text-main: #edf6f6;
+        --text-muted: #8fb0b2;
+        --border-color: #213a3d;
+        --brand-dark: #0E4F52;
+        --brand-mid: #14888C;
+        --brand-accent: #22b2b8;
+      }
+    }
 
-@media (max-width:760px){
-  .shell{grid-template-columns:1fr}
-  .brand{padding:24px; flex-direction:row; align-items:center; justify-content:flex-start; gap:16px}
-  .logo{width:44px; height:44px; flex:none}
-  .brand h1{margin:0; font-size:1.25rem}
-  .brand p,.brand small{display:none}
-  .brand .id{display:flex; align-items:center; gap:14px}
-  .main{align-items:flex-start; padding-top:28px}
-}
-@media (prefers-reduced-motion:reduce){*{transition:none !important}}
-</style>
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'IBM Plex Sans Thai', system-ui, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      margin: 0;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .surface-card {
+      background-color: var(--bg-card);
+      border-color: var(--border-color);
+    }
+
+    .surface-subtle {
+      background-color: var(--bg-subtle);
+      border-color: var(--border-color);
+    }
+
+    .text-muted { color: var(--text-muted); }
+
+    /* Auth Shell Grid */
+    .auth-shell {
+      display: grid;
+      grid-template-columns: 1fr;
+      min-height: 100vh;
+    }
+    @media (min-width: 900px) {
+      .auth-shell {
+        grid-template-columns: 1.05fr 1fr;
+      }
+    }
+
+    /* Washing Drum Animations */
+    @keyframes spin-wash {
+      0% { transform: rotate(0deg); }
+      45% { transform: rotate(180deg); }
+      55% { transform: rotate(160deg); }
+      100% { transform: rotate(0deg); }
+    }
+    @keyframes spin-fast {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes wave-float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .anim-wash { animation: spin-wash 2.8s ease-in-out infinite; }
+    .anim-rinse { animation: spin-wash 1.8s linear infinite; }
+    .anim-spin { animation: spin-fast 0.65s linear infinite; }
+    .anim-float { animation: wave-float 2.2s ease-in-out infinite; }
+
+    .progress-ring__circle {
+      transition: stroke-dashoffset 0.5s linear, stroke 0.35s ease;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(14, 107, 111, 0.35); border-radius: 999px; }
+  </style>
 </head>
-<body>
-<div class="shell">
+<body class="min-h-screen antialiased">
 
-  <!-- ===== ฝั่งแบรนด์: ชื่อและโลโก้ของเว็บแอป ===== -->
-  <aside class="brand">
-    <div>
-      <div class="id">
-        <!-- TODO: ใส่โลโก้ตรงนี้
-             แทนที่ <svg> ด้านล่างด้วยโลโก้ของคุณ เช่น <img class="logo" src="data:image/png;base64,..." alt="โลโก้">
-             หมายเหตุ: หน้าที่เผยแพร่แล้วโหลดรูปจากเว็บภายนอกไม่ได้ ให้ฝังเป็น SVG หรือ data URI -->
-        <svg class="logo" viewBox="0 0 56 56" aria-hidden="true">
-          <rect width="56" height="56" rx="14" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/>
-          <circle cx="28" cy="28" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
-        </svg>
-        <!-- TODO: ใส่ชื่อเว็บแอปตรงนี้ (แก้ที่ CONFIG.appName ในส่วน <script> ด้านล่าง ระบบจะเติมให้ทุกจุดอัตโนมัติ) -->
-        <h1 data-app-name>ชื่อเว็บแอป</h1>
+  <!-- ===================================================================== -->
+  <!-- PART 1: AUTHENTICATION VIEW (Login / Sign up)                         -->
+  <!-- ===================================================================== -->
+  <div id="authView" class="auth-shell">
+    <!-- Left Brand Panel -->
+    <aside class="bg-[#0E4F52] text-white p-8 sm:p-12 lg:p-16 flex flex-col justify-between relative overflow-hidden">
+      <!-- Subtle decorative circles -->
+      <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#0E6B6F]/40 blur-2xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-[#149196]/25 blur-3xl"></div>
+
+      <div class="relative z-10 flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/20 flex items-center justify-center shadow-lg">
+          <!-- Minimalist Washing Machine SVG Logo -->
+          <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="2" width="16" height="20" rx="3" />
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <circle cx="8" cy="4.5" r="0.6" fill="currentColor" />
+            <circle cx="11" cy="4.5" r="0.6" fill="currentColor" />
+            <circle cx="12" cy="14" r="4.5" />
+            <path d="M8.5 14c1.2-1.4 2.4-1.4 3.5 0s2.3 1.4 3.5 0" />
+          </svg>
+        </div>
+        <span class="text-xl font-bold tracking-tight">WashTrack</span>
       </div>
-      <p data-tagline>คำโปรยสั้น ๆ ของแอปคุณ</p>
+
+      <div class="relative z-10 my-10 lg:my-0 max-w-md">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-teal-100 mb-5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          รองรับการใช้งาน 6 เครื่องแบบเรียลไทม์
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-bold leading-snug mb-4">
+          ระบบเลือกเครื่องซักผ้า<br />และแจ้งเตือนอัตโนมัติ
+        </h1>
+        <p class="text-teal-100/85 text-sm sm:text-base leading-relaxed mb-8">
+          เช็กสถานะเครื่องซักผ้าที่ว่าง เลือกโปรแกรมซัก ติดตามขั้นตอนการทำงานแบบเรียลไทม์ พร้อมรับแจ้งเตือนเสียงและเบราว์เซอร์ทันทีเมื่อซักเสร็จ
+        </p>
+
+        <!-- Minimal Feature Pills -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-teal-50/90">
+          <div class="flex items-center gap-2.5 p-3 rounded-2xl bg-white/10 border border-white/10">
+            <svg class="w-4 h-4 text-emerald-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>เลือกเครื่องว่างได้ทันที</span>
+          </div>
+          <div class="flex items-center gap-2.5 p-3 rounded-2xl bg-white/10 border border-white/10">
+            <svg class="w-4 h-4 text-sky-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
+            </svg>
+            <span>แจ้งเตือนเสียง &amp; โนติ</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative z-10 text-xs text-teal-200/70">
+        WashTrack &copy; 2026 • ข้อมูลบัญชีปลอดภัยด้วย SHA-256 + Salt (localStorage)
+      </div>
+    </aside>
+
+    <!-- Right Form Panel -->
+    <main class="flex items-center justify-center p-6 sm:p-10 lg:p-14">
+      <div class="w-full max-w-md surface-card border rounded-3xl p-6 sm:p-8 shadow-xl shadow-teal-950/5">
+        <!-- Auth Tabs -->
+        <div class="grid grid-cols-2 p-1 rounded-2xl surface-subtle border mb-6" role="tablist">
+          <button id="tabLoginBtn" type="button" onclick="switchAuthTab('login')" role="tab"
+            class="py-2.5 rounded-xl text-sm font-semibold transition-all">
+            เข้าสู่ระบบ
+          </button>
+          <button id="tabSignupBtn" type="button" onclick="switchAuthTab('signup')" role="tab"
+            class="py-2.5 rounded-xl text-sm font-semibold transition-all">
+            สมัครสมาชิก
+          </button>
+        </div>
+
+        <!-- Inline Error / Info Box -->
+        <div id="authMessage" class="hidden mb-4 p-3 rounded-2xl text-xs font-medium border"></div>
+
+        <!-- Login Form -->
+        <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4" novalidate>
+          <div>
+            <label for="loginEmail" class="block text-xs font-semibold mb-1.5">อีเมล</label>
+            <input id="loginEmail" type="email" autocomplete="email" placeholder="name@example.com" required
+              class="w-full px-4 py-3 rounded-2xl border surface-subtle text-sm focus:outline-none focus:ring-2 focus:ring-[#0E6B6F] focus:border-[#0E6B6F] transition-all" />
+          </div>
+
+          <div>
+            <label for="loginPassword" class="block text-xs font-semibold mb-1.5">รหัสผ่าน</label>
+            <div class="relative">
+              <input id="loginPassword" type="password" autocomplete="current-password" placeholder="กรอกรหัสผ่านของคุณ" required
+                class="w-full pl-4 pr-11 py-3 rounded-2xl border surface-subtle text-sm focus:outline-none focus:ring-2 focus:ring-[#0E6B6F] focus:border-[#0E6B6F] transition-all" />
+              <button type="button" onclick="togglePasswordVisibility('loginPassword', this)"
+                class="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 text-muted hover:text-[#0E6B6F]" aria-label="แสดงหรือซ่อนรหัสผ่าน">
+                <svg class="w-4 h-4 eye-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit"
+            class="w-full py-3 rounded-2xl bg-[#0E4F52] hover:bg-[#0E6B6F] text-white font-semibold text-sm shadow-md shadow-teal-900/15 transition-all active:scale-[0.99]">
+            เข้าสู่ระบบ
+          </button>
+        </form>
+
+        <!-- Sign up Form -->
+        <form id="signupForm" onsubmit="handleSignup(event)" class="space-y-3.5 hidden" novalidate>
+          <div>
+            <label for="signupName" class="block text-xs font-semibold mb-1.5">ชื่อที่แสดง</label>
+            <input id="signupName" type="text" autocomplete="name" placeholder="เช่น สมชาย ใจดี" required
+              class="w-full px-4 py-3 rounded-2xl border surface-subtle text-sm focus:outline-none focus:ring-2 focus:ring-[#0E6B6F] focus:border-[#0E6B6F] transition-all" />
+          </div>
+
+          <div>
+            <label for="signupEmail" class="block text-xs font-semibold mb-1.5">อีเมล</label>
+            <input id="signupEmail" type="email" autocomplete="email" placeholder="name@example.com" required
+              class="w-full px-4 py-3 rounded-2xl border surface-subtle text-sm focus:outline-none focus:ring-2 focus:ring-[#0E6B6F] focus:border-[#0E6B6F] transition-all" />
+          </div>
+
+          <div>
+            <label for="signupPassword" class="block text-xs font-semibold mb-1.5">รหัสผ่าน (อย่างน้อย 8 ตัวอักษร)</label>
+            <div class="relative">
+              <input id="signupPassword" type="password" autocomplete="new-password" placeholder="อย่างน้อย 8 ตัวอักษร" required
+                class="w-full pl-4 pr-11 py-3 rounded-2xl border surface-subtle text-sm focus:outline-none focus:ring-2 focus:ring-[#0E6B6F] focus:border-[#0E6B6F] transition-all" />
+              <button type="button" onclick="togglePasswordVisibility('signupPassword', this)"
+                class="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 text-muted hover:text-[#0E6B6F]" aria-label="แสดงหรือซ่อนรหัสผ่าน">
+                <svg class="w-4 h-4 eye-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label for="signupConfirm" class="block text-xs font-semibold mb-1.5">ยืนยันรหัสผ่าน</label>
+            <div class="relative">
+              <input id="signupConfirm" type="password" autocomplete="new-password" placeholder="กรอกรหัสผ่านอีกครั้ง" required
+                class="w-full pl-4 pr-11 py-3 rounded-2xl border surface-subtle text-sm focus:outline-none focus:ring-2 focus:ring-[#0E6B6F] focus:border-[#0E6B6F] transition-all" />
+              <button type="button" onclick="togglePasswordVisibility('signupConfirm', this)"
+                class="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 text-muted hover:text-[#0E6B6F]" aria-label="แสดงหรือซ่อนรหัสผ่าน">
+                <svg class="w-4 h-4 eye-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit"
+            class="w-full py-3 rounded-2xl bg-[#0E4F52] hover:bg-[#0E6B6F] text-white font-semibold text-sm shadow-md shadow-teal-900/15 transition-all active:scale-[0.99]">
+            สร้างบัญชีใหม่
+          </button>
+        </form>
+
+        <!-- Divider -->
+        <div class="relative my-6 text-center">
+          <div class="absolute inset-0 flex items-center">
+            <div class="w-full border-t" style="border-color: var(--border-color)"></div>
+          </div>
+          <span class="relative px-3 text-xs text-muted" style="background-color: var(--bg-card)">หรือ</span>
+        </div>
+
+        <!-- Demo Login Button -->
+        <button type="button" onclick="handleDemoLogin()"
+          class="w-full py-3 rounded-2xl border-2 border-[#0E6B6F]/30 hover:border-[#0E6B6F] hover:bg-[#0E6B6F]/10 text-[#0E6B6F] dark:text-[#22b2b8] font-semibold text-sm transition-all active:scale-[0.99] flex items-center justify-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+          </svg>
+          เข้าใช้งานแบบทดลอง (Demo)
+        </button>
+        <p class="text-[11px] text-muted text-center mt-2.5">
+          บัญชีทดลอง: <span class="font-medium">demo@washtrack.local</span>
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PART 2: WASHTRACK DASHBOARD (6 MACHINES)                              -->
+  <!-- ===================================================================== -->
+  <div id="dashboardView" class="hidden min-h-screen flex-col">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 surface-card border-b backdrop-blur-md bg-opacity-95 shadow-sm">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#0E4F52] to-[#0E6B6F] flex items-center justify-center text-white shadow-md shadow-teal-900/20">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="2" width="16" height="20" rx="3" />
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <circle cx="12" cy="14" r="4.5" />
+              <path d="M8.5 14c1.2-1.4 2.4-1.4 3.5 0s2.3 1.4 3.5 0" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-lg font-bold leading-tight">WashTrack</h1>
+            <p id="headerUserGreeting" class="text-xs text-muted">สวัสดี ผู้ใช้งาน</p>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="clockDisplay" class="hidden lg:inline-flex text-xs font-semibold text-muted tabular-nums surface-subtle px-3 py-2 rounded-xl border">
+            --:--:--
+          </span>
+
+          <button id="notifPermBtn" onclick="requestNotificationPermission()"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition-all active:scale-95">
+          </button>
+
+          <button id="soundToggleBtn" onclick="toggleSound()"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition-all active:scale-95"
+            title="เปิด/ปิดเสียงแจ้งเตือน">
+          </button>
+
+          <button onclick="handleLogout()"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-rose-200 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/40 transition-all active:scale-95">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
+            </svg>
+            <span>ออกจากระบบ</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+      <!-- Summary Strip -->
+      <section id="summaryStrip" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></section>
+
+      <!-- Filter Bar & Grid -->
+      <section class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <h2 class="text-base sm:text-lg font-bold flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#0E6B6F]"></span>
+            เลือกเครื่องซักผ้า (6 เครื่อง)
+          </h2>
+          <div id="filterBar" class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0"></div>
+        </div>
+
+        <div id="machinesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </section>
+
+      <!-- History Section -->
+      <section class="surface-card rounded-3xl p-5 sm:p-6 border shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-xl bg-[#0E6B6F]/10 text-[#0E6B6F] dark:text-[#22b2b8] flex items-center justify-center">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-base font-bold">ประวัติการซักล่าสุด</h2>
+              <p class="text-xs text-muted">บันทึกรายการที่ซักเสร็จสมบูรณ์แล้ว</p>
+            </div>
+          </div>
+          <button id="clearHistoryBtn" onclick="clearHistory()"
+            class="text-xs font-medium text-muted hover:text-rose-500 px-2.5 py-1.5 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors">
+            ล้างประวัติ
+          </button>
+        </div>
+        <div id="historyList" class="divide-y max-h-60 overflow-y-auto pr-1" style="border-color: var(--border-color)"></div>
+      </section>
+    </main>
+
+    <footer class="py-5 text-center text-xs text-muted">
+      WashTrack • ระบบเลือกเครื่องซักผ้าและแจ้งเตือนอัตโนมัติ (บันทึกข้อมูลใน localStorage)
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: SELECT PROGRAM & START MACHINE                               -->
+  <!-- ===================================================================== -->
+  <div id="startModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/55 backdrop-blur-sm">
+    <div class="surface-card rounded-3xl max-w-md w-full p-6 shadow-2xl border">
+      <div class="flex items-start justify-between mb-4">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 text-xs font-semibold mb-1.5">
+            พร้อมใช้งาน
+          </span>
+          <h3 id="startModalTitle" class="text-xl font-bold">เครื่องที่ 1</h3>
+          <p id="startModalSubtitle" class="text-xs text-muted">ความจุ 8 กก. • กรุณาเลือกโปรแกรมซัก</p>
+        </div>
+        <button onclick="closeStartModal()" class="p-2 text-muted hover:bg-black/5 dark:hover:bg-white/5 rounded-xl transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="modalPresetGrid" class="grid grid-cols-2 gap-2.5 mb-4"></div>
+
+      <!-- Custom Timer -->
+      <div class="p-3.5 rounded-2xl surface-subtle border mb-5">
+        <label class="flex items-center gap-2 text-xs font-semibold cursor-pointer mb-2">
+          <input id="modeCustomRadio" type="radio" name="programMode" value="custom" onchange="selectModalCustomMode()" class="accent-[#0E6B6F] w-4 h-4">
+          <span>กำหนดเวลาเอง (ทดสอบแจ้งเตือนเร็วๆ ได้)</span>
+        </label>
+        <div class="grid grid-cols-2 gap-2.5 mt-2">
+          <div>
+            <label class="block text-[11px] text-muted mb-1">นาที</label>
+            <input id="customMinutesInput" type="number" min="0" max="300" value="0" onfocus="selectModalCustomMode()"
+              class="w-full px-3 py-2 rounded-xl border surface-card focus:border-[#0E6B6F] focus:ring-2 focus:ring-[#0E6B6F]/25 outline-none text-center font-bold" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-muted mb-1">วินาที</label>
+            <input id="customSecondsInput" type="number" min="0" max="59" value="10" onfocus="selectModalCustomMode()"
+              class="w-full px-3 py-2 rounded-xl border surface-card focus:border-[#0E6B6F] focus:ring-2 focus:ring-[#0E6B6F]/25 outline-none text-center font-bold" />
+          </div>
+        </div>
+      </div>
+
+      <div class="flex gap-2.5">
+        <button onclick="closeStartModal()" class="flex-1 py-3 rounded-2xl border surface-subtle font-semibold text-sm hover:opacity-90 transition-all">
+          ยกเลิก
+        </button>
+        <button onclick="confirmStartFromModal()"
+          class="flex-1 py-3 rounded-2xl bg-[#0E4F52] hover:bg-[#0E6B6F] text-white font-semibold text-sm shadow-md transition-all active:scale-95 flex items-center justify-center gap-2">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          เริ่มซักเลย
+        </button>
+      </div>
     </div>
-    <small>© <span data-app-name>ชื่อเว็บแอป</span></small>
-  </aside>
+  </div>
 
-  <main class="main">
-    <!-- ===== ส่วนเข้าสู่ระบบ / สมัครสมาชิก ===== -->
-    <section class="panel" id="auth">
-      <div class="tabs" role="tablist" aria-label="เข้าสู่ระบบหรือสมัครสมาชิก">
-        <button class="tab" role="tab" id="tab-login" aria-selected="true" aria-controls="form-login">เข้าสู่ระบบ</button>
-        <button class="tab" role="tab" id="tab-signup" aria-selected="false" aria-controls="form-signup" tabindex="-1">สมัครสมาชิก</button>
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: COMPLETION ALERT                                             -->
+  <!-- ===================================================================== -->
+  <div id="completionModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/55 backdrop-blur-sm">
+    <div class="surface-card rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl border">
+      <div class="w-20 h-20 mx-auto rounded-full bg-[#0E6B6F]/10 border-4 border-[#0E6B6F]/20 flex items-center justify-center text-[#0E6B6F] dark:text-[#22b2b8] mb-4 anim-float">
+        <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
       </div>
+      <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 text-xs font-semibold mb-2">
+        เสร็จแล้วรอรับผ้า
+      </span>
+      <h3 id="modalMachineName" class="text-xl font-bold mb-1">เครื่องที่ 1 ซักเสร็จแล้ว</h3>
+      <p id="modalProgramText" class="text-sm text-muted mb-6">โปรแกรมซักปกติ เสร็จสิ้นแล้ว</p>
+      <div class="flex gap-2.5">
+        <button onclick="closeCompletionModal()" class="flex-1 py-3 rounded-2xl border surface-subtle font-semibold text-sm hover:opacity-90 transition-all">
+          ปิดหน้าต่าง
+        </button>
+        <button onclick="pickupFromModal()"
+          class="flex-1 py-3 rounded-2xl bg-[#0E4F52] hover:bg-[#0E6B6F] text-white font-semibold text-sm shadow-md transition-all active:scale-95">
+          เสร็จสิ้น / รับผ้าแล้ว
+        </button>
+      </div>
+    </div>
+  </div>
 
-      <form id="form-login" role="tabpanel" aria-labelledby="tab-login" novalidate>
-        <h2>ยินดีต้อนรับกลับ</h2>
-        <p class="sub">เข้าสู่ระบบเพื่อใช้งานต่อ</p>
-        <div class="form-err" id="login-err" role="alert" hidden></div>
-        <div class="field">
-          <label for="login-email">อีเมล</label>
-          <input id="login-email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com">
+  <!-- Toast Banner -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-3">
+    <div id="toastContent" class="px-4 py-2.5 rounded-2xl bg-[#0E4F52] text-white text-sm font-medium shadow-lg whitespace-nowrap"></div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // PART 1: AUTHENTICATION (SHA-256 + salt via crypto.subtle, localStorage)
+    // =========================================================================
+    const USERS_KEY = 'app_users';
+    const SESSION_KEY = 'app_session';
+    const MACHINES_KEY = 'washtrack_machines_v2';
+
+    const DEMO_EMAIL = 'demo@washtrack.local';
+    const DEMO_PASS = 'DemoWash1234';
+    const DEMO_NAME = 'ผู้ใช้ทดลอง (Demo)';
+
+    let currentSession = null;
+
+    function getUsers() {
+      try {
+        const raw = localStorage.getItem(USERS_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveUsers(users) {
+      localStorage.setItem(USERS_KEY, JSON.stringify(users));
+    }
+
+    function getSession() {
+      try {
+        const raw = localStorage.getItem(SESSION_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function saveSession(session) {
+      localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+    }
+
+    function clearSession() {
+      localStorage.removeItem(SESSION_KEY);
+    }
+
+    function generateSalt() {
+      const bytes = new Uint8Array(16);
+      crypto.getRandomValues(bytes);
+      return Array.from(bytes).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function hashPassword(password, salt) {
+      const enc = new TextEncoder();
+      const data = enc.encode(`${salt}:${password}`);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function switchAuthTab(tab) {
+      const isLogin = tab === 'login';
+      document.getElementById('loginForm').classList.toggle('hidden', !isLogin);
+      document.getElementById('signupForm').classList.toggle('hidden', isLogin);
+      hideAuthMessage();
+
+      const loginBtn = document.getElementById('tabLoginBtn');
+      const signupBtn = document.getElementById('tabSignupBtn');
+
+      if (isLogin) {
+        loginBtn.className = 'py-2.5 rounded-xl text-sm font-semibold transition-all bg-[#0E4F52] text-white shadow-sm';
+        signupBtn.className = 'py-2.5 rounded-xl text-sm font-semibold transition-all text-muted hover:text-[#0E6B6F]';
+      } else {
+        signupBtn.className = 'py-2.5 rounded-xl text-sm font-semibold transition-all bg-[#0E4F52] text-white shadow-sm';
+        loginBtn.className = 'py-2.5 rounded-xl text-sm font-semibold transition-all text-muted hover:text-[#0E6B6F]';
+      }
+    }
+
+    function showAuthMessage(msg, type = 'error') {
+      const el = document.getElementById('authMessage');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      if (type === 'error') {
+        el.className = 'mb-4 p-3 rounded-2xl text-xs font-medium border bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-900';
+      } else {
+        el.className = 'mb-4 p-3 rounded-2xl text-xs font-medium border bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-900';
+      }
+    }
+
+    function hideAuthMessage() {
+      document.getElementById('authMessage').classList.add('hidden');
+    }
+
+    function togglePasswordVisibility(inputId, btn) {
+      const input = document.getElementById(inputId);
+      const isHidden = input.type === 'password';
+      input.type = isHidden ? 'text' : 'password';
+      btn.classList.toggle('text-[#0E6B6F]', isHidden);
+    }
+
+    function isValidEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    async function handleSignup(e) {
+      e.preventDefault();
+      hideAuthMessage();
+
+      const name = document.getElementById('signupName').value.trim();
+      const email = document.getElementById('signupEmail').value.trim().toLowerCase();
+      const password = document.getElementById('signupPassword').value;
+      const confirm = document.getElementById('signupConfirm').value;
+
+      if (!name) return showAuthMessage('กรุณากรอกชื่อที่แสดง');
+      if (!isValidEmail(email)) return showAuthMessage('รูปแบบอีเมลไม่ถูกต้อง');
+      if (password.length < 8) return showAuthMessage('รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร');
+      if (password !== confirm) return showAuthMessage('รหัสผ่านและยืนยันรหัสผ่านไม่ตรงกัน');
+
+      const users = getUsers();
+      if (users.some(u => u.email === email)) {
+        return showAuthMessage('อีเมลนี้ถูกสมัครใช้งานแล้ว กรุณาเข้าสู่ระบบ');
+      }
+
+      const salt = generateSalt();
+      const passwordHash = await hashPassword(password, salt);
+      const newUser = {
+        id: 'u_' + Date.now(),
+        name,
+        email,
+        salt,
+        passwordHash,
+        createdAt: Date.now()
+      };
+
+      users.push(newUser);
+      saveUsers(users);
+
+      const session = { userId: newUser.id, name: newUser.name, email: newUser.email, loggedInAt: Date.now() };
+      saveSession(session);
+      currentSession = session;
+      enterDashboard();
+      showToast(`สมัครสมาชิกและเข้าสู่ระบบสำเร็จ ยินดีต้อนรับ ${name}`);
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      hideAuthMessage();
+
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const password = document.getElementById('loginPassword').value;
+
+      if (!isValidEmail(email)) return showAuthMessage('กรุณากรอกอีเมลให้ถูกต้อง');
+      if (!password) return showAuthMessage('กรุณากรอกรหัสผ่าน');
+
+      const users = getUsers();
+      const user = users.find(u => u.email === email);
+      if (!user) return showAuthMessage('ไม่พบบัญชีผู้ใช้นี้ กรุณาสมัครสมาชิกก่อน');
+
+      const computedHash = await hashPassword(password, user.salt);
+      if (computedHash !== user.passwordHash) {
+        return showAuthMessage('รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง');
+      }
+
+      const session = { userId: user.id, name: user.name, email: user.email, loggedInAt: Date.now() };
+      saveSession(session);
+      currentSession = session;
+      enterDashboard();
+      showToast(`ยินดีต้อนรับกลับคุณ ${user.name}`);
+    }
+
+    async function handleDemoLogin() {
+      const users = getUsers();
+      let demoUser = users.find(u => u.email === DEMO_EMAIL);
+      if (!demoUser) {
+        const salt = generateSalt();
+        const passwordHash = await hashPassword(DEMO_PASS, salt);
+        demoUser = {
+          id: 'u_demo',
+          name: DEMO_NAME,
+          email: DEMO_EMAIL,
+          salt,
+          passwordHash,
+          createdAt: Date.now()
+        };
+        users.push(demoUser);
+        saveUsers(users);
+      }
+
+      const session = { userId: demoUser.id, name: demoUser.name, email: demoUser.email, loggedInAt: Date.now() };
+      saveSession(session);
+      currentSession = session;
+      enterDashboard();
+      showToast('เข้าสู่ระบบด้วยบัญชีทดลอง (Demo) แล้ว');
+    }
+
+    function handleLogout() {
+      clearSession();
+      currentSession = null;
+      document.getElementById('dashboardView').classList.add('hidden');
+      document.getElementById('dashboardView').classList.remove('flex');
+      document.getElementById('authView').classList.remove('hidden');
+      switchAuthTab('login');
+      document.getElementById('loginForm').reset();
+      document.getElementById('signupForm').reset();
+      showToast('ออกจากระบบเรียบร้อยแล้ว');
+    }
+
+    function enterDashboard() {
+      document.getElementById('authView').classList.add('hidden');
+      const dash = document.getElementById('dashboardView');
+      dash.classList.remove('hidden');
+      dash.classList.add('flex');
+      document.getElementById('headerUserGreeting').textContent = `สวัสดี ${currentSession?.name || 'ผู้ใช้งาน'}`;
+      renderAll();
+    }
+
+    // =========================================================================
+    // PART 2: WASHTRACK DASHBOARD LOGIC (6 Machines)
+    // =========================================================================
+    const PRESET_PROGRAMS = [
+      { id: 'quick', name: 'ซักด่วน', durationSec: 15 * 60, badge: '15 นาที', desc: 'ผ้าน้อย ซักเร็วทันใจ' },
+      { id: 'normal', name: 'ซักปกติ', durationSec: 40 * 60, badge: '40 นาที', desc: 'เสื้อผ้าใส่ประจำวัน' },
+      { id: 'delicate', name: 'ถนอมผ้า', durationSec: 50 * 60, badge: '50 นาที', desc: 'ผ้าบาง ผ้าสีอ่อน' },
+      { id: 'blanket', name: 'ผ้าห่ม', durationSec: 60 * 60, badge: '60 นาที', desc: 'ผ้านวม ผ้าปูที่นอน' },
+    ];
+
+    function createDefaultWashState() {
+      const now = Date.now();
+      return {
+        soundEnabled: true,
+        filter: 'all', // all | idle | running | completed
+        machines: [
+          { id: 1, name: 'เครื่องที่ 1', type: 'ฝาหน้า', capacity: '8 กก.', programName: 'ซักปกติ', totalSeconds: 40 * 60, remainingSeconds: 40 * 60, status: 'idle', endTime: null, bookedBy: null },
+          { id: 2, name: 'เครื่องที่ 2', type: 'ฝาหน้า', capacity: '10 กก.', programName: 'ซักปกติ', totalSeconds: 40 * 60, remainingSeconds: 18 * 60 + 30, status: 'running', endTime: now + (18 * 60 + 30) * 1000, bookedBy: 'คุณนภัส' },
+          { id: 3, name: 'เครื่องที่ 3', type: 'ฝาบน', capacity: '10 กก.', programName: 'ซักด่วน', totalSeconds: 15 * 60, remainingSeconds: 15 * 60, status: 'idle', endTime: null, bookedBy: null },
+          { id: 4, name: 'เครื่องที่ 4', type: 'ฝาหน้า', capacity: '12 กก.', programName: 'ถนอมผ้า', totalSeconds: 50 * 60, remainingSeconds: 50 * 60, status: 'idle', endTime: null, bookedBy: null },
+          { id: 5, name: 'เครื่องที่ 5', type: 'ฝาหน้า', capacity: '15 กก.', programName: 'ผ้าห่ม', totalSeconds: 60 * 60, remainingSeconds: 9 * 60 + 15, status: 'running', endTime: now + (9 * 60 + 15) * 1000, bookedBy: 'คุณธนา' },
+          { id: 6, name: 'เครื่องที่ 6', type: 'ฝาบน', capacity: '15 กก.', programName: 'ซักด่วน', totalSeconds: 15 * 60, remainingSeconds: 15 * 60, status: 'idle', endTime: null, bookedBy: null },
+        ],
+        history: [
+          {
+            id: now - 3600000,
+            machineName: 'เครื่องที่ 4 (12 กก.)',
+            programName: 'ซักปกติ',
+            userName: 'คุณมินตรา',
+            finishedAt: now - 3600000,
+            durationSec: 40 * 60
+          }
+        ]
+      };
+    }
+
+    function loadWashState() {
+      try {
+        const raw = localStorage.getItem(MACHINES_KEY);
+        if (!raw) return createDefaultWashState();
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed.machines) || parsed.machines.length !== 6) {
+          return createDefaultWashState();
+        }
+        return {
+          soundEnabled: parsed.soundEnabled !== undefined ? parsed.soundEnabled : true,
+          filter: parsed.filter || 'all',
+          machines: parsed.machines,
+          history: Array.isArray(parsed.history) ? parsed.history : []
+        };
+      } catch (e) {
+        return createDefaultWashState();
+      }
+    }
+
+    function saveWashState() {
+      try {
+        localStorage.setItem(MACHINES_KEY, JSON.stringify(washState));
+      } catch (e) {}
+    }
+
+    let washState = loadWashState();
+    let startModalMachineId = null;
+    let selectedModalPresetId = 'normal';
+    let completedModalMachineId = null;
+    let audioCtx = null;
+
+    // Audio & Notifications
+    function playChime() {
+      if (!washState.soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const notes = [523.25, 659.25, 783.99, 1046.50];
+        const now = audioCtx.currentTime;
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.16);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.16);
+          gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.16 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.16 + 0.55);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + idx * 0.16);
+          osc.stop(now + idx * 0.16 + 0.6);
+        });
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      washState.soundEnabled = !washState.soundEnabled;
+      saveWashState();
+      updateHeaderControls();
+      if (washState.soundEnabled) {
+        playChime();
+        showToast('เปิดเสียงแจ้งเตือนแล้ว');
+      } else {
+        showToast('ปิดเสียงแจ้งเตือนแล้ว');
+      }
+    }
+
+    function requestNotificationPermission() {
+      if (!('Notification' in window)) {
+        showToast('เบราว์เซอร์นี้ไม่รองรับการแจ้งเตือน');
+        return;
+      }
+      if (Notification.permission === 'granted') {
+        showToast('เปิดรับการแจ้งเตือนอยู่แล้ว');
+        return;
+      }
+      Notification.requestPermission().then(perm => {
+        updateHeaderControls();
+        if (perm === 'granted') {
+          showToast('เปิดรับการแจ้งเตือนสำเร็จ!');
+          new Notification('WashTrack พร้อมแจ้งเตือน', {
+            body: 'ระบบจะแจ้งเตือนคุณทันทีเมื่อเครื่องซักผ้าทำงานเสร็จ'
+          });
+        } else {
+          showToast('ไม่ได้รับอนุญาตให้แจ้งเตือน');
+        }
+      });
+    }
+
+    function sendBrowserNotification(m) {
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try {
+          new Notification(`${m.name} (${m.capacity}) ซักเสร็จแล้ว!`, {
+            body: `โปรแกรม "${m.programName}" เสร็จสิ้น รอรับผ้าได้เลย`
+          });
+        } catch (e) {}
+      }
+    }
+
+    // Helpers
+    function formatMMSS(totalSec) {
+      const sec = Math.max(0, Math.ceil(totalSec));
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function formatTimeHHMM(ts) {
+      const d = new Date(ts);
+      return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')} น.`;
+    }
+
+    function getStageInfo(m) {
+      if (m.status === 'idle') {
+        return {
+          badgeText: 'พร้อมใช้งาน',
+          stepText: 'ว่าง เลือกเริ่มซักได้',
+          badgeClass: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800',
+          cardBorder: 'border-emerald-200/90 dark:border-emerald-800/70 hover:border-emerald-400',
+          iconBg: 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400',
+          stroke: '#10b981',
+          anim: ''
+        };
+      }
+      if (m.status === 'completed') {
+        return {
+          badgeText: 'เสร็จแล้วรอรับผ้า',
+          stepText: 'ขั้นตอน: เสร็จสิ้น',
+          badgeClass: 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200 dark:border-amber-800',
+          cardBorder: 'border-amber-300 dark:border-amber-700 ring-2 ring-amber-200/60 dark:ring-amber-900/40',
+          iconBg: 'bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400',
+          stroke: '#d97706',
+          anim: 'anim-float'
+        };
+      }
+      const progress = m.totalSeconds > 0 ? (m.totalSeconds - m.remainingSeconds) / m.totalSeconds : 1;
+      if (progress < 0.55) {
+        return {
+          badgeText: 'กำลังซัก/ไม่ว่าง',
+          stepText: 'ขั้นตอน: เติมน้ำ & ซัก',
+          badgeClass: 'bg-teal-100 text-[#0E4F52] dark:bg-teal-950/70 dark:text-teal-300 border border-teal-200 dark:border-teal-800',
+          cardBorder: 'border-[#0E6B6F]/40',
+          iconBg: 'bg-[#0E6B6F]/10 text-[#0E6B6F] dark:text-[#22b2b8]',
+          stroke: '#0E6B6F',
+          anim: 'anim-wash'
+        };
+      } else if (progress < 0.80) {
+        return {
+          badgeText: 'กำลังซัก/ไม่ว่าง',
+          stepText: 'ขั้นตอน: ล้างน้ำ',
+          badgeClass: 'bg-sky-100 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300 border border-sky-200 dark:border-sky-800',
+          cardBorder: 'border-sky-300 dark:border-sky-800',
+          iconBg: 'bg-sky-50 dark:bg-sky-950/50 text-sky-600 dark:text-sky-400',
+          stroke: '#0284c7',
+          anim: 'anim-rinse'
+        };
+      } else {
+        return {
+          badgeText: 'กำลังซัก/ไม่ว่าง',
+          stepText: 'ขั้นตอน: ปั่นหมาด',
+          badgeClass: 'bg-cyan-100 text-cyan-800 dark:bg-cyan-950/60 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-800',
+          cardBorder: 'border-cyan-300 dark:border-cyan-800',
+          iconBg: 'bg-cyan-50 dark:bg-cyan-950/50 text-cyan-700 dark:text-cyan-400',
+          stroke: '#0891b2',
+          anim: 'anim-spin'
+        };
+      }
+    }
+
+    // Actions
+    function setFilter(f) {
+      washState.filter = f;
+      saveWashState();
+      renderFilterBar();
+      renderMachines();
+    }
+
+    function openStartModal(machineId) {
+      const m = washState.machines.find(x => x.id === machineId);
+      if (!m || m.status !== 'idle') return;
+      startModalMachineId = machineId;
+      selectedModalPresetId = 'normal';
+
+      document.getElementById('startModalTitle').textContent = `${m.name} (${m.type})`;
+      document.getElementById('startModalSubtitle').textContent = `ความจุ ${m.capacity} • กรุณาเลือกโปรแกรมซัก`;
+      document.getElementById('modeCustomRadio').checked = false;
+      renderModalPresets();
+
+      const modal = document.getElementById('startModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeStartModal() {
+      const modal = document.getElementById('startModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      startModalMachineId = null;
+    }
+
+    function selectModalPreset(id) {
+      selectedModalPresetId = id;
+      document.getElementById('modeCustomRadio').checked = false;
+      renderModalPresets();
+    }
+
+    function selectModalCustomMode() {
+      selectedModalPresetId = 'custom';
+      document.getElementById('modeCustomRadio').checked = true;
+      renderModalPresets();
+    }
+
+    function renderModalPresets() {
+      document.getElementById('modalPresetGrid').innerHTML = PRESET_PROGRAMS.map(p => {
+        const active = selectedModalPresetId === p.id;
+        return `
+          <button type="button" onclick="selectModalPreset('${p.id}')"
+            class="p-3 rounded-2xl border text-left transition-all active:scale-95 ${active ? 'bg-[#0E6B6F]/10 border-[#0E6B6F] ring-2 ring-[#0E6B6F]/20' : 'surface-subtle border hover:border-[#0E6B6F]/50'}">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-sm font-bold ${active ? 'text-[#0E4F52] dark:text-[#22b2b8]' : ''}">${p.name}</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${active ? 'bg-[#0E4F52] text-white' : 'surface-card text-muted'}">${p.badge}</span>
+            </div>
+            <p class="text-[11px] text-muted">${p.desc}</p>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function confirmStartFromModal() {
+      const m = washState.machines.find(x => x.id === startModalMachineId);
+      if (!m) return;
+
+      let programName = 'ซักปกติ';
+      let totalSeconds = 40 * 60;
+
+      if (selectedModalPresetId === 'custom') {
+        const mins = Math.max(0, parseInt(document.getElementById('customMinutesInput').value || '0', 10));
+        const secs = Math.max(0, Math.min(59, parseInt(document.getElementById('customSecondsInput').value || '0', 10)));
+        totalSeconds = mins * 60 + secs;
+        if (totalSeconds <= 0) {
+          showToast('กรุณากำหนดเวลามากกว่า 0 วินาที');
+          return;
+        }
+        programName = 'กำหนดเอง';
+      } else {
+        const p = PRESET_PROGRAMS.find(x => x.id === selectedModalPresetId);
+        if (p) {
+          programName = p.name;
+          totalSeconds = p.durationSec;
+        }
+      }
+
+      if (washState.soundEnabled && !audioCtx) {
+        try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {}
+      }
+
+      m.programName = programName;
+      m.totalSeconds = totalSeconds;
+      m.remainingSeconds = totalSeconds;
+      m.status = 'running';
+      m.endTime = Date.now() + totalSeconds * 1000;
+      m.bookedBy = currentSession?.name || 'ผู้ใช้งาน';
+
+      saveWashState();
+      closeStartModal();
+      renderAll();
+      showToast(`เริ่มซัก ${m.name} (${programName}) แล้ว`);
+    }
+
+    function cancelMachine(machineId) {
+      const m = washState.machines.find(x => x.id === machineId);
+      if (!m) return;
+      m.status = 'idle';
+      m.endTime = null;
+      m.bookedBy = null;
+      m.remainingSeconds = m.totalSeconds;
+      saveWashState();
+      renderAll();
+      showToast(`ยกเลิกการใช้งาน ${m.name} แล้ว`);
+    }
+
+    function pickupMachine(machineId) {
+      const m = washState.machines.find(x => x.id === machineId);
+      if (!m) return;
+      m.status = 'idle';
+      m.endTime = null;
+      m.bookedBy = null;
+      m.remainingSeconds = m.totalSeconds;
+      saveWashState();
+      renderAll();
+      showToast(`รับผ้าจาก ${m.name} แล้ว เครื่องพร้อมใช้งาน`);
+    }
+
+    function completeMachine(m) {
+      m.remainingSeconds = 0;
+      m.status = 'completed';
+      m.endTime = null;
+
+      washState.history.unshift({
+        id: Date.now() + Math.random(),
+        machineName: `${m.name} (${m.capacity})`,
+        programName: m.programName,
+        userName: m.bookedBy || 'ผู้ใช้งาน',
+        finishedAt: Date.now(),
+        durationSec: m.totalSeconds
+      });
+      if (washState.history.length > 20) washState.history = washState.history.slice(0, 20);
+
+      saveWashState();
+      playChime();
+      sendBrowserNotification(m);
+      if (currentSession) showCompletionModal(m);
+    }
+
+    function showCompletionModal(m) {
+      completedModalMachineId = m.id;
+      document.getElementById('modalMachineName').textContent = `${m.name} ซักเสร็จแล้ว`;
+      document.getElementById('modalProgramText').textContent = `โปรแกรม "${m.programName}" (${m.capacity}) • จองโดย ${m.bookedBy || 'ผู้ใช้งาน'} • เสร็จเวลา ${formatTimeHHMM(Date.now())}`;
+      const modal = document.getElementById('completionModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCompletionModal() {
+      const modal = document.getElementById('completionModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function pickupFromModal() {
+      if (completedModalMachineId) pickupMachine(completedModalMachineId);
+      closeCompletionModal();
+    }
+
+    function clearHistory() {
+      washState.history = [];
+      saveWashState();
+      renderHistory();
+      showToast('ล้างประวัติการซักแล้ว');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toastContent').textContent = msg;
+      t.classList.remove('opacity-0', 'translate-y-3');
+      t.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        t.classList.add('opacity-0', 'translate-y-3');
+        t.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    // Rendering
+    function updateHeaderControls() {
+      const soundBtn = document.getElementById('soundToggleBtn');
+      if (washState.soundEnabled) {
+        soundBtn.className = 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-[#0E6B6F]/30 bg-[#0E6B6F]/10 text-[#0E4F52] dark:text-[#22b2b8] transition-all active:scale-95';
+        soundBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" /></svg><span class="hidden sm:inline">เสียงเปิด</span>`;
+      } else {
+        soundBtn.className = 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border surface-subtle text-muted transition-all active:scale-95';
+        soundBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 9.75L19.5 12m0 0l2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6l4.72-4.72a.75.75 0 011.28.531V19.94a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.506-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.395C2.806 8.757 3.63 8.25 4.51 8.25H6.75z" /></svg><span class="hidden sm:inline">เสียงปิด</span>`;
+      }
+
+      const notifBtn = document.getElementById('notifPermBtn');
+      const perm = ('Notification' in window) ? Notification.permission : 'denied';
+      if (perm === 'granted') {
+        notifBtn.className = 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 transition-all active:scale-95';
+        notifBtn.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>แจ้งเตือนเปิด</span>`;
+      } else {
+        notifBtn.className = 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-[#0E4F52] bg-[#0E4F52] hover:bg-[#0E6B6F] text-white transition-all active:scale-95';
+        notifBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" /></svg><span>เปิดแจ้งเตือน</span>`;
+      }
+    }
+
+    function renderSummary() {
+      const total = washState.machines.length;
+      const idle = washState.machines.filter(m => m.status === 'idle').length;
+      const running = washState.machines.filter(m => m.status === 'running').length;
+      const completed = washState.machines.filter(m => m.status === 'completed').length;
+
+      document.getElementById('summaryStrip').innerHTML = `
+        <div class="surface-card rounded-2xl p-4 border shadow-sm">
+          <div class="text-xs font-medium text-muted mb-1">ทั้งหมด</div>
+          <div class="text-2xl font-bold">${total} <span class="text-xs font-normal text-muted">เครื่อง</span></div>
         </div>
-        <div class="field">
-          <label for="login-pw">รหัสผ่าน</label>
-          <div class="input-wrap">
-            <input class="pw" id="login-pw" type="password" autocomplete="current-password">
-            <button type="button" class="toggle" data-for="login-pw">แสดง</button>
+        <div class="surface-card rounded-2xl p-4 border border-emerald-200 dark:border-emerald-800/70 shadow-sm">
+          <div class="text-xs font-medium text-emerald-600 dark:text-emerald-400 mb-1">พร้อมใช้งาน</div>
+          <div class="text-2xl font-bold text-emerald-600 dark:text-emerald-400">${idle} <span class="text-xs font-normal opacity-80">เครื่อง</span></div>
+        </div>
+        <div class="surface-card rounded-2xl p-4 border border-[#0E6B6F]/30 shadow-sm">
+          <div class="text-xs font-medium text-[#0E6B6F] dark:text-[#22b2b8] mb-1">กำลังซัก/ไม่ว่าง</div>
+          <div class="text-2xl font-bold text-[#0E6B6F] dark:text-[#22b2b8]">${running} <span class="text-xs font-normal opacity-80">เครื่อง</span></div>
+        </div>
+        <div class="surface-card rounded-2xl p-4 border border-amber-200 dark:border-amber-800/70 shadow-sm">
+          <div class="text-xs font-medium text-amber-600 dark:text-amber-400 mb-1">เสร็จแล้วรอรับผ้า</div>
+          <div class="text-2xl font-bold text-amber-600 dark:text-amber-400">${completed} <span class="text-xs font-normal opacity-80">เครื่อง</span></div>
+        </div>
+      `;
+    }
+
+    function renderFilterBar() {
+      const counts = {
+        all: washState.machines.length,
+        idle: washState.machines.filter(m => m.status === 'idle').length,
+        running: washState.machines.filter(m => m.status === 'running').length,
+        completed: washState.machines.filter(m => m.status === 'completed').length,
+      };
+      const items = [
+        { id: 'all', label: `ทั้งหมด (${counts.all})` },
+        { id: 'idle', label: `พร้อมใช้งาน (${counts.idle})` },
+        { id: 'running', label: `กำลังซัก (${counts.running})` },
+        { id: 'completed', label: `เสร็จแล้ว (${counts.completed})` },
+      ];
+      document.getElementById('filterBar').innerHTML = items.map(it => {
+        const active = washState.filter === it.id;
+        return `
+          <button onclick="setFilter('${it.id}')"
+            class="px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap border transition-all active:scale-95 ${active ? 'bg-[#0E4F52] border-[#0E4F52] text-white shadow-sm' : 'surface-card border text-muted hover:border-[#0E6B6F]/50'}">
+            ${it.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderMachines() {
+      const grid = document.getElementById('machinesGrid');
+      const filtered = washState.machines.filter(m => washState.filter === 'all' ? true : m.status === washState.filter);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full surface-card rounded-3xl p-10 text-center border border-dashed text-muted text-sm">ไม่พบเครื่องซักผ้าในสถานะนี้</div>`;
+        return;
+      }
+
+      const radius = 52;
+      const circumference = 2 * Math.PI * radius;
+
+      grid.innerHTML = filtered.map(m => {
+        const stage = getStageInfo(m);
+        const progress = m.totalSeconds > 0 ? Math.min(1, Math.max(0, (m.totalSeconds - m.remainingSeconds) / m.totalSeconds)) : 0;
+        const pct = m.status === 'completed' ? 100 : (m.status === 'idle' ? 0 : Math.round(progress * 100));
+        const dashOffset = circumference * (1 - pct / 100);
+
+        return `
+          <div class="surface-card rounded-3xl p-5 shadow-sm border ${stage.cardBorder} transition-all flex flex-col justify-between">
+            <!-- Header -->
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl ${stage.iconBg} flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6 ${stage.anim}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M7.5 12.5c1.5-2 3-2 4.5 0s3 2 4.5 0" />
+                    <circle cx="12" cy="12" r="2.2" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-base font-bold">${m.name}</h3>
+                  <p class="text-xs text-muted">${m.type} • ความจุ <span class="font-semibold">${m.capacity}</span></p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold whitespace-nowrap ${stage.badgeClass}">
+                ${stage.badgeText}
+              </span>
+            </div>
+
+            <!-- Body -->
+            ${m.status === 'idle' ? `
+              <div onclick="openStartModal(${m.id})"
+                class="cursor-pointer my-4 py-7 px-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/25 border border-dashed border-emerald-300 dark:border-emerald-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition-colors text-center flex flex-col items-center justify-center">
+                <div class="w-12 h-12 rounded-full surface-card text-emerald-600 dark:text-emerald-400 shadow-sm flex items-center justify-center mb-2.5 border border-emerald-100 dark:border-emerald-900">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                  </svg>
+                </div>
+                <div class="text-sm font-bold text-emerald-700 dark:text-emerald-300">คลิกเพื่อเลือกใช้เครื่องนี้</div>
+                <div class="text-xs text-emerald-600/80 dark:text-emerald-400/80 mt-0.5">เลือกโปรแกรมซักหรือกำหนดเวลาเอง</div>
+              </div>
+            ` : `
+              <div class="flex flex-col items-center my-2">
+                <div class="relative w-32 h-32 flex items-center justify-center">
+                  <svg class="w-full h-full" viewBox="0 0 124 124">
+                    <circle cx="62" cy="62" r="${radius}" fill="none" stroke="var(--border-color)" stroke-width="9" />
+                    <circle class="progress-ring__circle" cx="62" cy="62" r="${radius}" fill="none" stroke="${stage.stroke}" stroke-width="9" stroke-linecap="round"
+                      stroke-dasharray="${circumference}" stroke-dashoffset="${dashOffset}" />
+                  </svg>
+                  <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                    <span class="text-2xl font-bold tracking-tight tabular-nums ${m.status === 'completed' ? 'text-amber-600 dark:text-amber-400' : ''}">
+                      ${formatMMSS(m.remainingSeconds)}
+                    </span>
+                    <span class="text-[11px] font-semibold text-muted">${pct}%</span>
+                  </div>
+                </div>
+                <div class="text-xs font-semibold mt-2">${stage.stepText}</div>
+                <div class="text-xs text-muted mt-0.5 text-center">
+                  โปรแกรม: ${m.programName} • ${m.status === 'running' && m.endTime ? `เสร็จ ${formatTimeHHMM(m.endTime)}` : 'พร้อมรับผ้า'}
+                </div>
+                <div class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full surface-subtle border text-[11px] text-muted">
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                  </svg>
+                  ผู้จอง: <span class="font-semibold">${m.bookedBy || 'ผู้ใช้งาน'}</span>
+                </div>
+              </div>
+            `}
+
+            <!-- Footer Buttons -->
+            <div class="pt-3 mt-1 border-t" style="border-color: var(--border-color)">
+              ${m.status === 'idle' ? `
+                <button onclick="openStartModal(${m.id})"
+                  class="w-full py-2.5 rounded-2xl bg-[#0E4F52] hover:bg-[#0E6B6F] text-white font-semibold text-sm shadow-sm transition-all active:scale-95">
+                  เลือกโปรแกรม &amp; เริ่มซัก
+                </button>
+              ` : m.status === 'running' ? `
+                <button onclick="cancelMachine(${m.id})"
+                  class="w-full py-2.5 rounded-2xl surface-subtle hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/40 dark:hover:text-rose-300 font-semibold text-sm transition-all active:scale-95">
+                  หยุด / ยกเลิกการซัก
+                </button>
+              ` : `
+                <button onclick="pickupMachine(${m.id})"
+                  class="w-full py-2.5 rounded-2xl bg-amber-600 hover:bg-amber-700 text-white font-semibold text-sm shadow-sm transition-all active:scale-95">
+                  เสร็จสิ้น / รับผ้าแล้ว
+                </button>
+              `}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderHistory() {
+      const container = document.getElementById('historyList');
+      const clearBtn = document.getElementById('clearHistoryBtn');
+      if (washState.history.length === 0) {
+        clearBtn.classList.add('hidden');
+        container.innerHTML = `<div class="py-8 text-center text-muted text-sm">ยังไม่มีประวัติการซักที่เสร็จสิ้น</div>`;
+        return;
+      }
+      clearBtn.classList.remove('hidden');
+      container.innerHTML = washState.history.map(item => `
+        <div class="py-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-[#0E6B6F]/10 text-[#0E6B6F] dark:text-[#22b2b8] flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+              </svg>
+            </div>
+            <div>
+              <div class="text-sm font-semibold">${item.machineName}</div>
+              <div class="text-xs text-muted">โปรแกรม: ${item.programName} • โดย ${item.userName || 'ผู้ใช้งาน'}</div>
+            </div>
+          </div>
+          <div class="text-xs font-medium text-muted surface-subtle px-2.5 py-1 rounded-lg border whitespace-nowrap">
+            เสร็จ ${formatTimeHHMM(item.finishedAt)}
           </div>
         </div>
-        <button class="btn" type="submit">เข้าสู่ระบบ</button>
-        <p class="switch">ยังไม่มีบัญชี? <button type="button" class="link" data-go="signup">สมัครสมาชิก</button></p>
-      </form>
+      `).join('');
+    }
 
-      <form id="form-signup" role="tabpanel" aria-labelledby="tab-signup" novalidate hidden>
-        <h2>สร้างบัญชีใหม่</h2>
-        <p class="sub">กรอกข้อมูลไม่กี่ช่อง แล้วเริ่มใช้งานได้ทันที</p>
-        <div class="form-err" id="signup-err" role="alert" hidden></div>
-        <div class="field">
-          <label for="su-name">ชื่อที่แสดง</label>
-          <input id="su-name" type="text" autocomplete="name">
-          <p class="err" id="su-name-e"></p>
-        </div>
-        <div class="field">
-          <label for="su-email">อีเมล</label>
-          <input id="su-email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com">
-          <p class="err" id="su-email-e"></p>
-        </div>
-        <div class="field">
-          <label for="su-pw">รหัสผ่าน (อย่างน้อย 8 ตัวอักษร)</label>
-          <div class="input-wrap">
-            <input class="pw" id="su-pw" type="password" autocomplete="new-password">
-            <button type="button" class="toggle" data-for="su-pw">แสดง</button>
-          </div>
-          <p class="err" id="su-pw-e"></p>
-        </div>
-        <div class="field">
-          <label for="su-pw2">ยืนยันรหัสผ่าน</label>
-          <input id="su-pw2" type="password" autocomplete="new-password">
-          <p class="err" id="su-pw2-e"></p>
-        </div>
-        <button class="btn" type="submit">สมัครสมาชิก</button>
-        <p class="switch">มีบัญชีอยู่แล้ว? <button type="button" class="link" data-go="login">เข้าสู่ระบบ</button></p>
-      </form>
-    </section>
+    function renderAll() {
+      updateHeaderControls();
+      renderSummary();
+      renderFilterBar();
+      renderMachines();
+      renderHistory();
+    }
 
-    <!-- ===== หน้าหลังเข้าสู่ระบบสำเร็จ ===== -->
-    <section class="panel home" id="home" hidden>
-      <h2>สวัสดี <span id="home-name"></span></h2>
-      <p class="email" id="home-email"></p>
-      <!-- TODO: ใส่เนื้อหาหลักของแอปคุณตรงนี้ -->
-      <div class="box">เข้าสู่ระบบสำเร็จแล้ว ส่วนนี้ไว้ใส่เนื้อหาของแอป</div>
-      <button class="btn ghost" id="logout" type="button">ออกจากระบบ</button>
-    </section>
-  </main>
-</div>
+    function tick() {
+      const now = Date.now();
+      const d = new Date(now);
+      const clock = document.getElementById('clockDisplay');
+      if (clock) {
+        clock.textContent = `เวลา ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}:${String(d.getSeconds()).padStart(2, '0')}`;
+      }
 
-<script>
-// ===== ตั้งค่าชื่อและโลโก้ของเว็บแอปที่นี่ =====
-const CONFIG = {
-  appName: "ชื่อเว็บแอป",          // TODO: ใส่ชื่อเว็บแอปของคุณ
-  tagline: "คำโปรยสั้น ๆ ของแอปคุณ" // TODO: แก้คำโปรย (หรือเว้นว่างเพื่อซ่อน)
-};
+      let changed = false;
+      washState.machines.forEach(m => {
+        if (m.status === 'running' && m.endTime) {
+          const remain = (m.endTime - now) / 1000;
+          if (remain <= 0) {
+            completeMachine(m);
+            changed = true;
+          } else {
+            m.remainingSeconds = remain;
+            changed = true;
+          }
+        }
+      });
 
-document.querySelectorAll("[data-app-name]").forEach(function(el){ el.textContent = CONFIG.appName; });
-document.title = CONFIG.appName + " | เข้าสู่ระบบ";
-var tg = document.querySelector("[data-tagline]");
-if (CONFIG.tagline) tg.textContent = CONFIG.tagline; else tg.hidden = true;
+      if (changed && currentSession) {
+        renderSummary();
+        renderFilterBar();
+        renderMachines();
+        renderHistory();
+      }
+    }
 
-// ===== ที่เก็บข้อมูล (เก็บในเบราว์เซอร์นี้เท่านั้น) =====
-var mem = {};
-var store = {
-  get: function(k){ try { return localStorage.getItem(k); } catch(e){ return mem[k] === undefined ? null : mem[k]; } },
-  set: function(k,v){ try { localStorage.setItem(k,v); } catch(e){ mem[k] = v; } },
-  del: function(k){ try { localStorage.removeItem(k); } catch(e){ delete mem[k]; } }
-};
-function getUsers(){ try { return JSON.parse(store.get("app_users") || "[]"); } catch(e){ return []; } }
-function hex(buf){ return Array.from(new Uint8Array(buf)).map(function(b){ return b.toString(16).padStart(2,"0"); }).join(""); }
-function newSalt(){ return hex(crypto.getRandomValues(new Uint8Array(16))); }
-async function hashPw(pw, salt){
-  return hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(salt + pw)));
-}
-
-var $ = function(id){ return document.getElementById(id); };
-var emailOk = function(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); };
-
-// ===== สลับแท็บ =====
-function showTab(name){
-  var login = name === "login";
-  $("form-login").hidden = !login;
-  $("form-signup").hidden = login;
-  $("tab-login").setAttribute("aria-selected", login);
-  $("tab-signup").setAttribute("aria-selected", !login);
-  $("tab-login").tabIndex = login ? 0 : -1;
-  $("tab-signup").tabIndex = login ? -1 : 0;
-}
-$("tab-login").onclick = function(){ showTab("login"); };
-$("tab-signup").onclick = function(){ showTab("signup"); };
-document.querySelectorAll("[data-go]").forEach(function(b){
-  b.onclick = function(){ showTab(b.dataset.go); (b.dataset.go === "login" ? $("login-email") : $("su-name")).focus(); };
-});
-document.querySelector(".tabs").addEventListener("keydown", function(e){
-  if (e.key === "ArrowRight" || e.key === "ArrowLeft"){
-    var next = $("tab-login").getAttribute("aria-selected") === "true" ? "signup" : "login";
-    showTab(next); $("tab-" + next).focus();
-  }
-});
-
-// ===== แสดง/ซ่อนรหัสผ่าน =====
-document.querySelectorAll(".toggle").forEach(function(b){
-  b.onclick = function(){
-    var inp = $(b.dataset.for), show = inp.type === "password";
-    inp.type = show ? "text" : "password";
-    b.textContent = show ? "ซ่อน" : "แสดง";
-  };
-});
-
-// ===== แสดงหน้าตามสถานะการเข้าสู่ระบบ =====
-function render(){
-  var email = store.get("app_session");
-  var user = email && getUsers().find(function(u){ return u.email === email; });
-  $("auth").hidden = !!user;
-  $("home").hidden = !user;
-  if (user){ $("home-name").textContent = user.name; $("home-email").textContent = user.email; }
-}
-function setErr(id, msg){
-  var el = $(id); el.textContent = msg || ""; if (el.classList.contains("form-err")) el.hidden = !msg;
-}
-function mark(inputId, errId, msg){
-  $(inputId).setAttribute("aria-invalid", msg ? "true" : "false"); setErr(errId, msg); return !msg;
-}
-
-// ===== เข้าสู่ระบบ =====
-$("form-login").onsubmit = async function(e){
-  e.preventDefault(); setErr("login-err");
-  var email = $("login-email").value.trim().toLowerCase(), pw = $("login-pw").value;
-  if (!emailOk(email) || !pw){ setErr("login-err", "กรอกอีเมลและรหัสผ่านให้ครบ"); return; }
-  var user = getUsers().find(function(u){ return u.email === email; });
-  var ok = user && (await hashPw(pw, user.salt)) === user.hash;
-  if (!ok){ setErr("login-err", "อีเมลหรือรหัสผ่านไม่ถูกต้อง"); return; }
-  store.set("app_session", email); e.target.reset(); render();
-};
-
-// ===== สมัครสมาชิก =====
-$("form-signup").onsubmit = async function(e){
-  e.preventDefault(); setErr("signup-err");
-  var name = $("su-name").value.trim(), email = $("su-email").value.trim().toLowerCase();
-  var pw = $("su-pw").value, pw2 = $("su-pw2").value;
-  var a = mark("su-name", "su-name-e", name ? "" : "กรอกชื่อที่แสดง");
-  var b = mark("su-email", "su-email-e", emailOk(email) ? "" : "กรอกอีเมลให้ถูกต้อง เช่น you@example.com");
-  var c = mark("su-pw", "su-pw-e", pw.length >= 8 ? "" : "รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร");
-  var d = mark("su-pw2", "su-pw2-e", pw === pw2 ? "" : "รหัสผ่านไม่ตรงกัน");
-  if (!(a && b && c && d)) return;
-  var users = getUsers();
-  if (users.some(function(u){ return u.email === email; })){
-    setErr("signup-err", "อีเมลนี้สมัครสมาชิกแล้ว ลองเข้าสู่ระบบแทน"); return;
-  }
-  var salt = newSalt();
-  users.push({ name: name, email: email, salt: salt, hash: await hashPw(pw, salt) });
-  store.set("app_users", JSON.stringify(users));
-  store.set("app_session", email); e.target.reset(); render();
-};
-
-// ===== ออกจากระบบ =====
-$("logout").onclick = function(){ store.del("app_session"); showTab("login"); render(); };
-
-render();
-</script>
+    // =========================================================================
+    // BOOTSTRAP
+    // =========================================================================
+    switchAuthTab('login');
+    const existingSession = getSession();
+    if (existingSession) {
+      currentSession = existingSession;
+      enterDashboard();
+    }
+    tick();
+    setInterval(tick, 500);
+  </script>
 </body>
 </html>
