@@ -1,17 +1,19 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WashMate - Dashboard</title>
+<title>WashMate - หน้าหลัก</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, sans-serif;
+    font-family: 'Sarabun', sans-serif;
 }
 
 body {
@@ -19,7 +21,6 @@ body {
     color: #333;
 }
 
-/* Navbar */
 .navbar {
     background: white;
     padding: 20px 40px;
@@ -39,7 +40,6 @@ body {
     color: #555;
 }
 
-/* Main content */
 .container {
     max-width: 1100px;
     margin: 35px auto;
@@ -59,7 +59,6 @@ body {
     color: #777;
 }
 
-/* Dashboard cards */
 .cards {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -79,7 +78,6 @@ body {
     margin-bottom: 20px;
 }
 
-/* Machine status */
 .machine {
     text-align: center;
 }
@@ -98,7 +96,6 @@ body {
     margin-top: 10px;
 }
 
-/* Progress */
 .progress-info {
     display: flex;
     justify-content: space-between;
@@ -119,7 +116,6 @@ body {
     transition: width 0.4s;
 }
 
-/* Programs */
 .programs {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -133,6 +129,7 @@ body {
     cursor: pointer;
     background: white;
     text-align: center;
+    font-size: 14px;
 }
 
 .program:hover {
@@ -147,7 +144,6 @@ body {
     font-weight: bold;
 }
 
-/* Controls */
 .controls {
     display: flex;
     gap: 10px;
@@ -182,11 +178,6 @@ button:hover {
     opacity: 0.85;
 }
 
-/* History */
-.history {
-    margin-top: 20px;
-}
-
 .history-item {
     padding: 14px 0;
     border-bottom: 1px solid #eee;
@@ -195,7 +186,6 @@ button:hover {
     font-size: 14px;
 }
 
-/* Responsive */
 @media(max-width: 700px) {
     .cards {
         grid-template-columns: 1fr;
@@ -216,38 +206,40 @@ button:hover {
 
 <header class="navbar">
     <div class="logo">WashMate 🧺</div>
-    <div class="profile">👤 My Account</div>
+    <div class="profile">👤 บัญชีของฉัน</div>
 </header>
 
 <main class="container">
 
     <section class="welcome">
-        <h1>Welcome to WashMate!</h1>
-        <p>Manage your washing machine easily.</p>
+        <h1>ยินดีต้อนรับสู่ WashMate!</h1>
+        <p>จัดการเครื่องซักผ้าของคุณได้ง่าย ๆ</p>
     </section>
 
     <div class="cards">
 
-        <!-- Machine Status -->
+        <!-- สถานะเครื่องซักผ้า -->
         <section class="card machine">
-            <h2>Washing Machine</h2>
+
+            <h2>เครื่องซักผ้าของฉัน</h2>
 
             <div class="machine-icon">🫧</div>
 
-            <h3 id="machineStatus">Machine Idle</h3>
+            <h3 id="machineStatus">เครื่องซักผ้าว่าง</h3>
 
             <span class="status" id="statusBadge">
-                Ready to Wash
+                พร้อมใช้งาน
             </span>
+
         </section>
 
-        <!-- Washing Progress -->
+        <!-- ความคืบหน้าการซัก -->
         <section class="card">
 
-            <h2>Washing Progress</h2>
+            <h2>ความคืบหน้าการซัก</h2>
 
             <div class="progress-info">
-                <span id="programName">No program selected</span>
+                <span id="programName">ยังไม่ได้เลือกโปรแกรม</span>
                 <span id="percentage">0%</span>
             </div>
 
@@ -256,77 +248,77 @@ button:hover {
             </div>
 
             <p style="margin-top:20px; color:#777;">
-                Remaining time:
+                เวลาที่เหลือ:
                 <strong id="time">--</strong>
             </p>
 
             <div class="controls">
                 <button class="start" onclick="startWash()">
-                    ▶ Start
+                    ▶ เริ่มซัก
                 </button>
 
                 <button class="pause" onclick="pauseWash()">
-                    ⏸ Pause
+                    ⏸ พัก
                 </button>
 
                 <button class="stop" onclick="stopWash()">
-                    ■ Stop
+                    ■ หยุด
                 </button>
             </div>
 
         </section>
 
-        <!-- Washing Programs -->
+        <!-- โปรแกรมซักผ้า -->
         <section class="card">
 
-            <h2>Wash Programs</h2>
+            <h2>เลือกโปรแกรมการซัก</h2>
 
             <div class="programs">
 
                 <button class="program"
-                    onclick="selectProgram(this, 'Quick Wash', 15)">
-                    ⚡<br>Quick Wash<br>15 min
+                onclick="selectProgram(this, 'ซักด่วน', 15)">
+                    ⚡<br>ซักด่วน<br>15 นาที
                 </button>
 
                 <button class="program"
-                    onclick="selectProgram(this, 'Normal', 45)">
-                    🧺<br>Normal<br>45 min
+                onclick="selectProgram(this, 'ซักปกติ', 45)">
+                    🧺<br>ซักปกติ<br>45 นาที
                 </button>
 
                 <button class="program"
-                    onclick="selectProgram(this, 'Heavy Duty', 60)">
-                    💧<br>Heavy Duty<br>60 min
+                onclick="selectProgram(this, 'ซักผ้าหนัก', 60)">
+                    💧<br>ซักผ้าหนัก<br>60 นาที
                 </button>
 
                 <button class="program"
-                    onclick="selectProgram(this, 'Delicate', 30)">
-                    🌸<br>Delicate<br>30 min
+                onclick="selectProgram(this, 'ซักผ้าบอบบาง', 30)">
+                    🌸<br>ซักผ้าบอบบาง<br>30 นาที
                 </button>
 
             </div>
 
         </section>
 
-        <!-- Recent Activity -->
+        <!-- ประวัติการซัก -->
         <section class="card">
 
-            <h2>Recent Activity</h2>
+            <h2>ประวัติการซักล่าสุด</h2>
 
-            <div class="history" id="history">
+            <div id="history">
 
                 <div class="history-item">
-                    <span>Normal Wash</span>
-                    <span>Completed</span>
+                    <span>ซักปกติ</span>
+                    <span>เสร็จสิ้น</span>
                 </div>
 
                 <div class="history-item">
-                    <span>Quick Wash</span>
-                    <span>Completed</span>
+                    <span>ซักด่วน</span>
+                    <span>เสร็จสิ้น</span>
                 </div>
 
                 <div class="history-item">
-                    <span>Delicate Wash</span>
-                    <span>Completed</span>
+                    <span>ซักผ้าบอบบาง</span>
+                    <span>เสร็จสิ้น</span>
                 </div>
 
             </div>
@@ -347,7 +339,7 @@ let timer = null;
 function selectProgram(button, name, minutes) {
 
     if (timer !== null) {
-        alert("Please stop the current washing cycle first.");
+        alert("กรุณาหยุดเครื่องก่อนเปลี่ยนโปรแกรม");
         return;
     }
 
@@ -364,38 +356,48 @@ function selectProgram(button, name, minutes) {
     updateDisplay();
 
     document.getElementById("machineStatus").innerText =
-        "Program Selected";
+        "เลือกโปรแกรมแล้ว";
 
     document.getElementById("statusBadge").innerText =
-        "Ready to Wash";
+        "พร้อมเริ่มซัก";
 }
 
 function startWash() {
 
     if (!selectedProgram) {
-        alert("Please select a washing program first!");
+        alert("กรุณาเลือกโปรแกรมการซักก่อน");
+        return;
+    }
+
+    if (remainingTime <= 0) {
+        alert("กรุณาเลือกโปรแกรมใหม่");
         return;
     }
 
     if (timer !== null) return;
 
     document.getElementById("machineStatus").innerText =
-        "Washing...";
+        "กำลังซักผ้า...";
 
     document.getElementById("statusBadge").innerText =
-        "Running";
+        "กำลังทำงาน";
 
     timer = setInterval(function() {
 
         if (remainingTime > 0) {
+
             remainingTime--;
-            progressValue =
-                Math.floor((totalTime - remainingTime) /
-                totalTime * 100);
+
+            progressValue = Math.floor(
+                (totalTime - remainingTime) / totalTime * 100
+            );
 
             updateDisplay();
+
         } else {
+
             finishWash();
+
         }
 
     }, 1000);
@@ -404,14 +406,15 @@ function startWash() {
 function pauseWash() {
 
     if (timer !== null) {
+
         clearInterval(timer);
         timer = null;
 
         document.getElementById("machineStatus").innerText =
-            "Washing Paused";
+            "พักการซักชั่วคราว";
 
         document.getElementById("statusBadge").innerText =
-            "Paused";
+            "หยุดชั่วคราว";
     }
 }
 
@@ -431,13 +434,13 @@ function stopWash() {
     .forEach(p => p.classList.remove("active"));
 
     document.getElementById("machineStatus").innerText =
-        "Machine Idle";
+        "เครื่องซักผ้าว่าง";
 
     document.getElementById("statusBadge").innerText =
-        "Ready to Wash";
+        "พร้อมใช้งาน";
 
     document.getElementById("programName").innerText =
-        "No program selected";
+        "ยังไม่ได้เลือกโปรแกรม";
 
     document.getElementById("time").innerText = "--";
 
@@ -456,10 +459,10 @@ function finishWash() {
     updateDisplay();
 
     document.getElementById("machineStatus").innerText =
-        "Washing Completed!";
+        "ซักผ้าเสร็จแล้ว!";
 
     document.getElementById("statusBadge").innerText =
-        "Completed";
+        "เสร็จสิ้น";
 
     let item = document.createElement("div");
     item.className = "history-item";
@@ -468,7 +471,7 @@ function finishWash() {
     name.textContent = selectedProgram;
 
     let result = document.createElement("span");
-    result.textContent = "Completed";
+    result.textContent = "เสร็จสิ้น";
 
     item.appendChild(name);
     item.appendChild(result);
