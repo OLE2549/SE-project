@@ -1,0 +1,324 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WashMate - ตั้งค่าการซัก</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Sarabun', sans-serif;
+}
+
+body {
+    background: #f0f7fc;
+    color: #333;
+}
+
+.navbar {
+    background: white;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px #ddd;
+}
+
+.logo {
+    color: #2389d7;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.back {
+    color: #2389d7;
+    text-decoration: none;
+}
+
+.container {
+    max-width: 750px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+.heading {
+    margin-bottom: 25px;
+}
+
+.heading h1 {
+    color: #176da9;
+    margin-bottom: 8px;
+}
+
+.heading p {
+    color: #888;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 12px #e0eaf1;
+}
+
+.card h2 {
+    color: #2389d7;
+    font-size: 19px;
+    margin-bottom: 18px;
+}
+
+.option-group {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.option {
+    border: 2px solid #e0eaf1;
+    border-radius: 10px;
+    background: white;
+    padding: 13px 5px;
+    cursor: pointer;
+    color: #555;
+    font-size: 14px;
+}
+
+.option:hover {
+    border-color: #2389d7;
+}
+
+.option.active {
+    border-color: #2389d7;
+    background: #eaf5ff;
+    color: #176da9;
+    font-weight: bold;
+}
+
+.description {
+    color: #888;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+    background: white;
+    outline: none;
+}
+
+select:focus {
+    border-color: #2389d7;
+}
+
+.save-btn {
+    width: 100%;
+    padding: 15px;
+    background: #2389d7;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 17px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.save-btn:hover {
+    background: #1267b2;
+}
+
+.message {
+    text-align: center;
+    color: #22964c;
+    margin-top: 15px;
+}
+
+@media(max-width: 600px) {
+    .navbar {
+        padding: 18px;
+    }
+
+    .option-group {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">WashMate 🧺</div>
+    <a href="dashboard.html" class="back">← กลับหน้าหลัก</a>
+</header>
+
+<main class="container">
+
+    <div class="heading">
+        <h1>ตั้งค่าการซัก</h1>
+        <p>ปรับแต่งการซักผ้าให้เหมาะกับเสื้อผ้าของคุณ</p>
+    </div>
+
+    <!-- อุณหภูมิน้ำ -->
+    <section class="card">
+        <h2>🌡️ อุณหภูมิน้ำ</h2>
+
+        <div class="option-group" id="temperature">
+            <button class="option active" data-value="น้ำเย็น">
+                น้ำเย็น
+            </button>
+
+            <button class="option" data-value="30°C">
+                30°C
+            </button>
+
+            <button class="option" data-value="40°C">
+                40°C
+            </button>
+
+            <button class="option" data-value="60°C">
+                60°C
+            </button>
+        </div>
+
+        <p class="description">
+            เลือกอุณหภูมิให้เหมาะสมกับชนิดของผ้า
+        </p>
+    </section>
+
+    <!-- ความเร็วปั่น -->
+    <section class="card">
+        <h2>🌀 ความเร็วในการปั่น</h2>
+
+        <div class="option-group" id="spin">
+            <button class="option" data-value="400 RPM">
+                400
+            </button>
+
+            <button class="option active" data-value="800 RPM">
+                800
+            </button>
+
+            <button class="option" data-value="1000 RPM">
+                1000
+            </button>
+
+            <button class="option" data-value="1200 RPM">
+                1200
+            </button>
+        </div>
+
+        <p class="description">
+            หน่วยความเร็วรอบต่อนาที (RPM)
+        </p>
+    </section>
+
+    <!-- ระดับน้ำ -->
+    <section class="card">
+        <h2>💧 ระดับน้ำ</h2>
+
+        <div class="option-group" id="water">
+            <button class="option" data-value="ต่ำ">
+                ต่ำ
+            </button>
+
+            <button class="option active" data-value="ปานกลาง">
+                ปานกลาง
+            </button>
+
+            <button class="option" data-value="สูง">
+                สูง
+            </button>
+        </div>
+    </section>
+
+    <!-- จำนวนครั้งล้างน้ำ -->
+    <section class="card">
+        <h2>🔄 จำนวนครั้งในการล้างน้ำ</h2>
+
+        <select id="rinse">
+            <option value="1 ครั้ง">1 ครั้ง</option>
+            <option value="2 ครั้ง" selected>2 ครั้ง</option>
+            <option value="3 ครั้ง">3 ครั้ง</option>
+        </select>
+    </section>
+
+    <button class="save-btn" onclick="saveSettings()">
+        บันทึกการตั้งค่า
+    </button>
+
+    <p class="message" id="message"></p>
+
+</main>
+
+<script>
+
+// ค่าตั้งต้น
+let settings = {
+    temperature: "น้ำเย็น",
+    spin: "800 RPM",
+    water: "ปานกลาง",
+    rinse: "2 ครั้ง"
+};
+
+// เลือกตัวเลือก
+document.querySelectorAll(".option-group").forEach(group => {
+
+    group.querySelectorAll(".option").forEach(button => {
+
+        button.addEventListener("click", function() {
+
+            group.querySelectorAll(".option")
+            .forEach(item => item.classList.remove("active"));
+
+            this.classList.add("active");
+
+        });
+
+    });
+
+});
+
+// บันทึกการตั้งค่า
+function saveSettings() {
+
+    settings.temperature =
+        document.querySelector("#temperature .active").dataset.value;
+
+    settings.spin =
+        document.querySelector("#spin .active").dataset.value;
+
+    settings.water =
+        document.querySelector("#water .active").dataset.value;
+
+    settings.rinse =
+        document.getElementById("rinse").value;
+
+    localStorage.setItem(
+        "washMateSettings",
+        JSON.stringify(settings)
+    );
+
+    document.getElementById("message").innerText =
+        "บันทึกการตั้งค่าเรียบร้อยแล้ว!";
+
+    setTimeout(function() {
+        window.location.href = "dashboard.html";
+    }, 1000);
+
+}
+
+</script>
+
+</body>
+</html>
