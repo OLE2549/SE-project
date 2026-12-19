@@ -1,0 +1,500 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WashMate - Dashboard</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f0f7fc;
+    color: #333;
+}
+
+/* Navbar */
+.navbar {
+    background: white;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px #ddd;
+}
+
+.logo {
+    color: #2389d7;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.profile {
+    color: #555;
+}
+
+/* Main content */
+.container {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+.welcome {
+    margin-bottom: 30px;
+}
+
+.welcome h1 {
+    color: #176da9;
+    margin-bottom: 8px;
+}
+
+.welcome p {
+    color: #777;
+}
+
+/* Dashboard cards */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 3px 12px #e0eaf1;
+}
+
+.card h2 {
+    color: #2389d7;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+/* Machine status */
+.machine {
+    text-align: center;
+}
+
+.machine-icon {
+    font-size: 85px;
+    margin: 15px;
+}
+
+.status {
+    display: inline-block;
+    background: #e2f7e9;
+    color: #22964c;
+    padding: 8px 18px;
+    border-radius: 20px;
+    margin-top: 10px;
+}
+
+/* Progress */
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.progress-bar {
+    background: #e3eaf0;
+    height: 14px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress {
+    background: #2389d7;
+    height: 100%;
+    width: 0%;
+    transition: width 0.4s;
+}
+
+/* Programs */
+.programs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.program {
+    padding: 15px;
+    border: 2px solid #e0eaf1;
+    border-radius: 10px;
+    cursor: pointer;
+    background: white;
+    text-align: center;
+}
+
+.program:hover {
+    border-color: #2389d7;
+    background: #f0f8ff;
+}
+
+.program.active {
+    border-color: #2389d7;
+    background: #eaf5ff;
+    color: #176da9;
+    font-weight: bold;
+}
+
+/* Controls */
+.controls {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.start {
+    background: #2389d7;
+    color: white;
+}
+
+.pause {
+    background: #f4b942;
+    color: white;
+}
+
+.stop {
+    background: #e65b5b;
+    color: white;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+/* History */
+.history {
+    margin-top: 20px;
+}
+
+.history-item {
+    padding: 14px 0;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+}
+
+/* Responsive */
+@media(max-width: 700px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .navbar {
+        padding: 18px;
+    }
+
+    .container {
+        margin: 15px auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">WashMate 🧺</div>
+    <div class="profile">👤 My Account</div>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <h1>Welcome to WashMate!</h1>
+        <p>Manage your washing machine easily.</p>
+    </section>
+
+    <div class="cards">
+
+        <!-- Machine Status -->
+        <section class="card machine">
+            <h2>Washing Machine</h2>
+
+            <div class="machine-icon">🫧</div>
+
+            <h3 id="machineStatus">Machine Idle</h3>
+
+            <span class="status" id="statusBadge">
+                Ready to Wash
+            </span>
+        </section>
+
+        <!-- Washing Progress -->
+        <section class="card">
+
+            <h2>Washing Progress</h2>
+
+            <div class="progress-info">
+                <span id="programName">No program selected</span>
+                <span id="percentage">0%</span>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress" id="progress"></div>
+            </div>
+
+            <p style="margin-top:20px; color:#777;">
+                Remaining time:
+                <strong id="time">--</strong>
+            </p>
+
+            <div class="controls">
+                <button class="start" onclick="startWash()">
+                    ▶ Start
+                </button>
+
+                <button class="pause" onclick="pauseWash()">
+                    ⏸ Pause
+                </button>
+
+                <button class="stop" onclick="stopWash()">
+                    ■ Stop
+                </button>
+            </div>
+
+        </section>
+
+        <!-- Washing Programs -->
+        <section class="card">
+
+            <h2>Wash Programs</h2>
+
+            <div class="programs">
+
+                <button class="program"
+                    onclick="selectProgram(this, 'Quick Wash', 15)">
+                    ⚡<br>Quick Wash<br>15 min
+                </button>
+
+                <button class="program"
+                    onclick="selectProgram(this, 'Normal', 45)">
+                    🧺<br>Normal<br>45 min
+                </button>
+
+                <button class="program"
+                    onclick="selectProgram(this, 'Heavy Duty', 60)">
+                    💧<br>Heavy Duty<br>60 min
+                </button>
+
+                <button class="program"
+                    onclick="selectProgram(this, 'Delicate', 30)">
+                    🌸<br>Delicate<br>30 min
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- Recent Activity -->
+        <section class="card">
+
+            <h2>Recent Activity</h2>
+
+            <div class="history" id="history">
+
+                <div class="history-item">
+                    <span>Normal Wash</span>
+                    <span>Completed</span>
+                </div>
+
+                <div class="history-item">
+                    <span>Quick Wash</span>
+                    <span>Completed</span>
+                </div>
+
+                <div class="history-item">
+                    <span>Delicate Wash</span>
+                    <span>Completed</span>
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+</main>
+
+<script>
+
+let selectedProgram = "";
+let totalTime = 0;
+let remainingTime = 0;
+let progressValue = 0;
+let timer = null;
+
+function selectProgram(button, name, minutes) {
+
+    if (timer !== null) {
+        alert("Please stop the current washing cycle first.");
+        return;
+    }
+
+    document.querySelectorAll(".program")
+    .forEach(p => p.classList.remove("active"));
+
+    button.classList.add("active");
+
+    selectedProgram = name;
+    totalTime = minutes * 60;
+    remainingTime = totalTime;
+    progressValue = 0;
+
+    updateDisplay();
+
+    document.getElementById("machineStatus").innerText =
+        "Program Selected";
+
+    document.getElementById("statusBadge").innerText =
+        "Ready to Wash";
+}
+
+function startWash() {
+
+    if (!selectedProgram) {
+        alert("Please select a washing program first!");
+        return;
+    }
+
+    if (timer !== null) return;
+
+    document.getElementById("machineStatus").innerText =
+        "Washing...";
+
+    document.getElementById("statusBadge").innerText =
+        "Running";
+
+    timer = setInterval(function() {
+
+        if (remainingTime > 0) {
+            remainingTime--;
+            progressValue =
+                Math.floor((totalTime - remainingTime) /
+                totalTime * 100);
+
+            updateDisplay();
+        } else {
+            finishWash();
+        }
+
+    }, 1000);
+}
+
+function pauseWash() {
+
+    if (timer !== null) {
+        clearInterval(timer);
+        timer = null;
+
+        document.getElementById("machineStatus").innerText =
+            "Washing Paused";
+
+        document.getElementById("statusBadge").innerText =
+            "Paused";
+    }
+}
+
+function stopWash() {
+
+    if (timer !== null) {
+        clearInterval(timer);
+        timer = null;
+    }
+
+    selectedProgram = "";
+    totalTime = 0;
+    remainingTime = 0;
+    progressValue = 0;
+
+    document.querySelectorAll(".program")
+    .forEach(p => p.classList.remove("active"));
+
+    document.getElementById("machineStatus").innerText =
+        "Machine Idle";
+
+    document.getElementById("statusBadge").innerText =
+        "Ready to Wash";
+
+    document.getElementById("programName").innerText =
+        "No program selected";
+
+    document.getElementById("time").innerText = "--";
+
+    document.getElementById("percentage").innerText = "0%";
+
+    document.getElementById("progress").style.width = "0%";
+}
+
+function finishWash() {
+
+    clearInterval(timer);
+    timer = null;
+
+    progressValue = 100;
+
+    updateDisplay();
+
+    document.getElementById("machineStatus").innerText =
+        "Washing Completed!";
+
+    document.getElementById("statusBadge").innerText =
+        "Completed";
+
+    let item = document.createElement("div");
+    item.className = "history-item";
+
+    let name = document.createElement("span");
+    name.textContent = selectedProgram;
+
+    let result = document.createElement("span");
+    result.textContent = "Completed";
+
+    item.appendChild(name);
+    item.appendChild(result);
+
+    document.getElementById("history").prepend(item);
+}
+
+function updateDisplay() {
+
+    document.getElementById("programName").innerText =
+        selectedProgram;
+
+    document.getElementById("percentage").innerText =
+        progressValue + "%";
+
+    document.getElementById("progress").style.width =
+        progressValue + "%";
+
+    let minutes = Math.floor(remainingTime / 60);
+    let seconds = remainingTime % 60;
+
+    document.getElementById("time").innerText =
+        minutes + ":" + String(seconds).padStart(2, "0");
+}
+
+</script>
+
+</body>
+</html>
