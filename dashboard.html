@@ -569,6 +569,35 @@ function updateDisplay() {
         minutes + ":" + String(seconds).padStart(2, "0");
 }
 
+
+function loadSettings() {
+    const saved = localStorage.getItem("washMateSettings");
+
+    if (!saved) return;
+
+    try {
+        const settings = JSON.parse(saved);
+
+        document.getElementById("savedTemperature").innerText =
+            settings.temperature || "ยังไม่ได้ตั้งค่า";
+
+        document.getElementById("savedSpin").innerText =
+            settings.spin || "ยังไม่ได้ตั้งค่า";
+
+        document.getElementById("savedWater").innerText =
+            settings.water || "ยังไม่ได้ตั้งค่า";
+
+        document.getElementById("savedRinse").innerText =
+            settings.rinse || "ยังไม่ได้ตั้งค่า";
+
+    } catch (error) {
+        console.error("ไม่สามารถโหลดการตั้งค่าได้", error);
+    }
+}
+
+loadSettings();
+
+
 </script>
 
 </body>
