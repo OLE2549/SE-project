@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WashMate - Login</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #eaf5ff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 850px;
+    min-height: 500px;
+    background: white;
+    display: flex;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.left {
+    width: 50%;
+    background: #2389d7;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    text-align: center;
+}
+
+.machine {
+    width: 190px;
+    height: 230px;
+    background: #f5faff;
+    border-radius: 18px;
+    margin: 25px;
+    padding: 18px;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+}
+
+.machine-top {
+    height: 25px;
+    background: #d8eafa;
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+
+.door {
+    width: 125px;
+    height: 125px;
+    border-radius: 50%;
+    background: #2389d7;
+    border: 10px solid #c5dced;
+    margin: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.water {
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    background: linear-gradient(#75d8ff, #1267b2);
+}
+
+.right {
+    width: 50%;
+    padding: 55px 40px;
+}
+
+h1 {
+    color: #1677bd;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #888;
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: #444;
+    font-size: 14px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #2389d7;
+}
+
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.options a {
+    color: #2389d7;
+    text-decoration: none;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: #2389d7;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.login-btn:hover {
+    background: #1267b2;
+}
+
+.signup {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 13px;
+    color: #777;
+}
+
+.signup a {
+    color: #2389d7;
+    text-decoration: none;
+}
+
+#message {
+    color: #e04444;
+    font-size: 13px;
+    margin-top: 12px;
+    text-align: center;
+}
+
+@media (max-width: 700px) {
+    .container {
+        width: 90%;
+        flex-direction: column;
+    }
+
+    .left, .right {
+        width: 100%;
+    }
+
+    .left {
+        padding: 25px;
+    }
+
+    .right {
+        padding: 35px 25px;
+    }
+
+    .machine {
+        transform: scale(0.8);
+        margin: 5px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="left">
+        <h1 style="color:white;">WashMate</h1>
+        <p>Your Laundry, Made Easy!</p>
+
+        <div class="machine">
+            <div class="machine-top"></div>
+            <div class="door">
+                <div class="water"></div>
+            </div>
+        </div>
+
+        <p>Smart washing starts here.</p>
+    </div>
+
+    <div class="right">
+
+        <h1>Welcome Back!</h1>
+        <p class="subtitle">Login to your washing machine account</p>
+
+        <form id="loginForm">
+
+            <label>Email Address</label>
+            <input type="email" id="email"
+                   placeholder="Enter your email" required>
+
+            <label>Password</label>
+            <input type="password" id="password"
+                   placeholder="Enter your password" required>
+
+            <div class="options">
+                <label>
+                    <input type="checkbox" style="width:auto; margin:0;">
+                    Remember me
+                </label>
+
+                <a href="#" onclick="forgotPassword(event)">
+                    Forgot Password?
+                </a>
+            </div>
+
+            <button type="submit" class="login-btn">
+                Login
+            </button>
+
+            <p id="message"></p>
+
+        </form>
+
+        <p class="signup">
+            Don't have an account?
+            <a href="#" onclick="signUp(event)">Sign Up</a>
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+document.getElementById("loginForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+
+    if (email === "" || password === "") {
+        document.getElementById("message").innerText =
+            "Please fill in all fields.";
+        return;
+    }
+
+    document.getElementById("message").style.color = "green";
+    document.getElementById("message").innerText =
+        "Login form submitted successfully!";
+
+});
+
+function forgotPassword(event) {
+    event.preventDefault();
+    alert("Please contact support to reset your password.");
+}
+
+function signUp(event) {
+    event.preventDefault();
+    alert("Sign Up page coming soon!");
+}
+</script>
+
+</body>
+</html>
