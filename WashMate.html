@@ -1,17 +1,19 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WashMate - Login</title>
+<title>WashMate - เข้าสู่ระบบ</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, sans-serif;
+    font-family: 'Sarabun', sans-serif;
 }
 
 body {
@@ -20,6 +22,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
+    padding: 20px;
 }
 
 .container {
@@ -44,6 +47,15 @@ body {
     text-align: center;
 }
 
+.left h1 {
+    font-size: 32px;
+    color: white;
+}
+
+.left p {
+    margin-top: 8px;
+}
+
 .machine {
     width: 190px;
     height: 230px;
@@ -51,7 +63,6 @@ body {
     border-radius: 18px;
     margin: 25px;
     padding: 18px;
-    box-shadow: 0 8px 15px rgba(0,0,0,0.15);
 }
 
 .machine-top {
@@ -85,7 +96,7 @@ body {
     padding: 55px 40px;
 }
 
-h1 {
+.right h1 {
     color: #1677bd;
     margin-bottom: 10px;
 }
@@ -103,13 +114,15 @@ label {
     font-size: 14px;
 }
 
-input {
+input[type="email"],
+input[type="password"] {
     width: 100%;
     padding: 13px;
     margin-bottom: 20px;
     border: 1px solid #ddd;
     border-radius: 8px;
     outline: none;
+    font-size: 14px;
 }
 
 input:focus {
@@ -124,7 +137,14 @@ input:focus {
     margin-bottom: 25px;
 }
 
-.options a {
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0;
+}
+
+.options a, .signup a {
     color: #2389d7;
     text-decoration: none;
 }
@@ -151,30 +171,21 @@ input:focus {
     color: #777;
 }
 
-.signup a {
-    color: #2389d7;
-    text-decoration: none;
-}
-
 #message {
-    color: #e04444;
+    color: red;
     font-size: 13px;
     margin-top: 12px;
     text-align: center;
 }
 
-@media (max-width: 700px) {
+@media(max-width: 700px) {
     .container {
-        width: 90%;
+        width: 100%;
         flex-direction: column;
     }
 
     .left, .right {
         width: 100%;
-    }
-
-    .left {
-        padding: 25px;
     }
 
     .right {
@@ -194,8 +205,8 @@ input:focus {
 <div class="container">
 
     <div class="left">
-        <h1 style="color:white;">WashMate</h1>
-        <p>Your Laundry, Made Easy!</p>
+        <h1>WashMate</h1>
+        <p>ซักผ้าง่าย ๆ แค่ปลายนิ้ว</p>
 
         <div class="machine">
             <div class="machine-top"></div>
@@ -204,37 +215,37 @@ input:focus {
             </div>
         </div>
 
-        <p>Smart washing starts here.</p>
+        <p>เริ่มต้นประสบการณ์ซักผ้าอัจฉริยะ</p>
     </div>
 
     <div class="right">
 
-        <h1>Welcome Back!</h1>
-        <p class="subtitle">Login to your washing machine account</p>
+        <h1>ยินดีต้อนรับกลับ!</h1>
+        <p class="subtitle">เข้าสู่ระบบเพื่อใช้งาน WashMate</p>
 
         <form id="loginForm">
 
-            <label>Email Address</label>
+            <label>อีเมล</label>
             <input type="email" id="email"
-                   placeholder="Enter your email" required>
+                placeholder="กรอกอีเมลของคุณ" required>
 
-            <label>Password</label>
+            <label>รหัสผ่าน</label>
             <input type="password" id="password"
-                   placeholder="Enter your password" required>
+                placeholder="กรอกรหัสผ่าน" required>
 
             <div class="options">
-                <label>
-                    <input type="checkbox" style="width:auto; margin:0;">
-                    Remember me
+                <label class="remember">
+                    <input type="checkbox">
+                    จดจำฉัน
                 </label>
 
                 <a href="#" onclick="forgotPassword(event)">
-                    Forgot Password?
+                    ลืมรหัสผ่าน?
                 </a>
             </div>
 
             <button type="submit" class="login-btn">
-                Login
+                เข้าสู่ระบบ
             </button>
 
             <p id="message"></p>
@@ -242,8 +253,8 @@ input:focus {
         </form>
 
         <p class="signup">
-            Don't have an account?
-            <a href="#" onclick="signUp(event)">Sign Up</a>
+            ยังไม่มีบัญชี?
+            <a href="#" onclick="signUp(event)">สมัครสมาชิก</a>
         </p>
 
     </div>
@@ -251,6 +262,7 @@ input:focus {
 </div>
 
 <script>
+
 document.getElementById("loginForm")
 .addEventListener("submit", function(event) {
 
@@ -261,25 +273,24 @@ document.getElementById("loginForm")
 
     if (email === "" || password === "") {
         document.getElementById("message").innerText =
-            "Please fill in all fields.";
+            "กรุณากรอกข้อมูลให้ครบถ้วน";
         return;
     }
 
-    document.getElementById("message").style.color = "green";
-    document.getElementById("message").innerText =
-        "Login form submitted successfully!";
+    window.location.href = "dashboard.html";
 
 });
 
 function forgotPassword(event) {
     event.preventDefault();
-    alert("Please contact support to reset your password.");
+    alert("กรุณาติดต่อผู้ดูแลระบบเพื่อรีเซ็ตรหัสผ่าน");
 }
 
 function signUp(event) {
     event.preventDefault();
-    alert("Sign Up page coming soon!");
+    alert("หน้าสมัครสมาชิกกำลังพัฒนา");
 }
+
 </script>
 
 </body>
