@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>จองเครื่องซักผ้า | Wash Station</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: #263747;
+            background: #f5f7fa;
+            line-height: 1.6;
+        }
+
+        header {
+            background: white;
+            border-bottom: 1px solid #e0e5ea;
+        }
+
+        .navbar {
+            max-width: 1060px;
+            margin: auto;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            color: #2878b4;
+            text-decoration: none;
+        }
+
+        nav a {
+            margin-left: 20px;
+            color: #263747;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        nav a:hover, nav a.active {
+            color: #2878b4;
+        }
+
+        main {
+            width: 92%;
+            max-width: 1012px;
+            margin: 32px auto;
+        }
+
+        .heading {
+            background: #e2eff9;
+            padding: 28px 32px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            margin: 0;
+            color: #225985;
+            font-size: 30px;
+        }
+
+        h2 {
+            margin-top: 0;
+            font-size: 21px;
+        }
+
+        .heading p {
+            margin-bottom: 0;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #e0e5ea;
+            border-radius: 10px;
+            padding: 24px;
+        }
+
+        .field {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            font-size: 15px;
+            margin-bottom: 7px;
+        }
+
+        select, input {
+            font: inherit;
+            width: 100%;
+            padding: 10px 12px;
+            color: #263747;
+            border: 1px solid #c9d5df;
+            border-radius: 6px;
+            background: white;
+        }
+
+        select:focus, input:focus {
+            outline: 2px solid #9bcee9;
+        }
+
+        .dates {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .button {
+            font: inherit;
+            width: 100%;
+            border: 0;
+            border-radius: 6px;
+            padding: 12px 20px;
+            color: white;
+            background: #2878b4;
+            cursor: pointer;
+        }
+
+        .button:hover {
+            background: #1f6295;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 14px 0;
+            font-size: 15px;
+        }
+
+        .summary-row span:first-child {
+            color: #697784;
+        }
+
+        .summary-row strong {
+            text-align: right;
+        }
+
+        .total {
+            border-top: 1px solid #e0e5ea;
+            padding-top: 16px;
+            margin-top: 16px;
+            color: #225985;
+            font-size: 21px;
+        }
+
+        .note {
+            font-size: 13px;
+            color: #697784;
+        }
+
+        .result {
+            margin-top: 18px;
+            padding: 14px;
+            background: #e0f5e8;
+            color: #17683c;
+            border-radius: 6px;
+        }
+
+        .error {
+            color: #9b3030;
+            margin-top: 12px;
+        }
+
+        footer {
+            background: white;
+            border-top: 1px solid #e0e5ea;
+            text-align: center;
+            padding: 18px;
+            color: #697784;
+            font-size: 14px;
+        }
+
+        @media (max-width: 700px) {
+            .layout, .dates {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .heading {
+                padding: 24px 20px;
+            }
+
+            nav a {
+                margin: 0 14px 0 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <a href="index.html" class="logo">Wash Station</a>
+            <nav aria-label="เมนูหลัก">
+                <a href="index.html">หน้าแรก</a>
+                <a href="index.html#machines">เครื่องซักผ้า</a>
+                <a href="booking.html" class="active" aria-current="page">จองเครื่อง</a>
+                <a href="index.html#contact">ติดต่อเรา</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="heading">
+            <h1>จองเครื่องซักผ้า</h1>
+            <p>เลือกเครื่องและช่วงเวลาที่สะดวกก่อนเดินทางมาใช้บริการ</p>
+        </section>
+
+        <div class="layout">
+            <!-- แบบฟอร์มจอง -->
+            <section class="card">
+                <h2>รายละเอียดการจอง</h2>
+
+                <form id="bookingForm">
+                    <div class="field">
+                        <label for="machine">เลือกเครื่องซักผ้า</label>
+                        <select id="machine" required>
+                            <option value="">กรุณาเลือกเครื่อง</option>
+                            <option value="01" data-price="40">เครื่อง 01 — 10 กก. — 40 บาท</option>
+                            <option value="02" disabled>เครื่อง 02 — 10 กก. — กำลังใช้งาน</option>
+                            <option value="03" data-price="60">เครื่อง 03 — 15 กก. — 60 บาท</option>
+                        </select>
+                    </div>
+
+                    <div class="dates">
+                        <div class="field">
+                            <label for="date">วันที่</label>
+                            <input type="date" id="date" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="time">เวลาเริ่ม</label>
+                            <select id="time" required>
+                                <option value="">เลือกเวลา</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="customer">ชื่อผู้จอง</label>
+                        <input type="text" id="customer" placeholder="กรอกชื่อผู้จอง" required maxlength="60">
+                    </div>
+
+                    <button type="submit" class="button">ยืนยันการจอง (ทดลอง)</button>
+                    <p id="error" class="error" role="alert"></p>
+                    <div id="result" class="result" role="status" hidden></div>
+                </form>
+            </section>
+
+            <!-- สรุปรายการ -->
+            <aside class="card">
+                <h2>สรุปรายการจอง</h2>
+                <div class="summary-row">
+                    <span>เครื่องซักผ้า</span>
+                    <strong id="summaryMachine">ยังไม่ได้เลือก</strong>
+                </div>
+                <div class="summary-row">
+                    <span>วันที่</span>
+                    <strong id="summaryDate">-</strong>
+                </div>
+                <div class="summary-row">
+                    <span>เวลา</span>
+                    <strong id="summaryTime">-</strong>
+                </div>
+                <div class="summary-row total">
+                    <strong>ค่าบริการ</strong>
+                    <strong id="summaryPrice">0 บาท</strong>
+                </div>
+                <p class="note">* หน้าทดลองนี้ยังไม่ได้เชื่อมต่อระบบจองจริงหรือระบบชำระเงิน</p>
+            </aside>
+        </div>
+    </main>
+
+    <footer>Wash Station</footer>
+
+    <script>
+        const form = document.getElementById("bookingForm");
+        const machine = document.getElementById("machine");
+        const date = document.getElementById("date");
+        const time = document.getElementById("time");
+        const customer = document.getElementById("customer");
+        const result = document.getElementById("result");
+        const error = document.getElementById("error");
+
+        // กำหนดวันแรกที่จองได้เป็นวันนี้
+        const today = new Date();
+        const year = today.getFullYear();
+        const month = String(today.getMonth() + 1).padStart(2, "0");
+        const day = String(today.getDate()).padStart(2, "0");
+        date.min = year + "-" + month + "-" + day;
+        date.value = date.min;
+
+        // สร้างช่วงเวลาตั้งแต่ 08.00 ถึง 21.00 น.
+        for (let hour = 8; hour <= 21; hour++) {
+            const value = String(hour).padStart(2, "0") + ":00";
+            const option = document.createElement("option");
+            option.value = value;
+            option.textContent = value + " น.";
+            time.appendChild(option);
+        }
+
+        function updateSummary() {
+            const selected = machine.options[machine.selectedIndex];
+            const price = Number(selected.dataset.price || 0);
+
+            document.getElementById("summaryMachine").textContent =
+                machine.value ? "เครื่อง " + machine.value : "ยังไม่ได้เลือก";
+
+            document.getElementById("summaryDate").textContent = date.value
+                ? date.value.split("-").reverse().join("/") : "-";
+
+            document.getElementById("summaryTime").textContent =
+                time.value ? time.value + " น." : "-";
+
+            document.getElementById("summaryPrice").textContent = price + " บาท";
+            error.textContent = "";
+            result.hidden = true;
+        }
+
+        machine.addEventListener("change", updateSummary);
+        date.addEventListener("change", updateSummary);
+        time.addEventListener("change", updateSummary);
+        customer.addEventListener("input", updateSummary);
+
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const bookingTime = new Date(date.value + "T" + time.value + ":00");
+
+            if (bookingTime <= new Date()) {
+                error.textContent = "กรุณาเลือกวันและเวลาในอนาคต";
+                result.hidden = true;
+                return;
+            }
+
+            if (!customer.value.trim()) {
+                error.textContent = "กรุณากรอกชื่อผู้จอง";
+                return;
+            }
+
+            const price = Number(machine.options[machine.selectedIndex].dataset.price);
+            result.textContent = "สร้างรายการทดลองสำหรับคุณ " + customer.value.trim() +
+                " เครื่อง " + machine.value + " วันที่ " +
+                date.value.split("-").reverse().join("/") + " เวลา " +
+                time.value + " น. ราคา " + price + " บาท (ยังไม่ได้จองเครื่องจริง)";
+            result.hidden = false;
+            error.textContent = "";
+        });
+
+        updateSummary();
+    </script>
+</body>
+</html>
