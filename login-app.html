@@ -119,6 +119,9 @@
       transform-origin: 50% 50%;
     }
 
+    .payment-method { background: var(--bg-card); border-color: var(--border-color); }
+    .payment-method.is-selected { border-color: #0E6B6F; background: rgba(20, 145, 150, 0.09); box-shadow: 0 0 0 2px rgba(14, 107, 111, 0.12); }
+
     /* Scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
@@ -397,7 +400,7 @@
     </main>
 
     <footer class="py-5 text-center text-xs text-muted">
-      WashTrack • ระบบเลือกเครื่องซักผ้าและแจ้งเตือนอัตโนมัติ (บันทึกข้อมูลใน localStorage)
+      WashTrack • ระบบเลือกเครื่องซักผ้า แจ้งเตือน และชำระเงินจำลอง (localStorage)
     </footer>
   </div>
 
@@ -457,7 +460,81 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 2: COMPLETION ALERT                                             -->
+  <!-- MODAL 2: DEMO PAYMENT                                                 -->
+  <!-- ===================================================================== -->
+  <div id="paymentModal" class="fixed inset-0 z-[55] hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm overflow-y-auto">
+    <div class="surface-card rounded-3xl max-w-2xl w-full p-5 sm:p-7 shadow-2xl border my-auto">
+      <div class="flex items-start justify-between gap-3 mb-5">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold mb-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+            โหมดทดลองชำระเงิน
+          </span>
+          <h3 class="text-xl sm:text-2xl font-bold">ชำระค่าบริการซักผ้า</h3>
+          <p class="text-xs sm:text-sm text-muted mt-1">ตรวจสอบรายการและเลือกวิธีชำระเงินก่อนเริ่มซัก</p>
+        </div>
+        <button type="button" onclick="cancelPayment()" class="p-2 text-muted hover:bg-black/5 dark:hover:bg-white/5 rounded-xl" aria-label="ปิดหน้าชำระเงิน">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-4">
+        <section class="surface-subtle rounded-2xl border p-4">
+          <h4 class="font-bold text-sm mb-3">สรุปรายการ</h4>
+          <div class="space-y-2.5 text-sm">
+            <div class="flex justify-between gap-3"><span class="text-muted">เครื่อง</span><strong id="paymentMachineName">-</strong></div>
+            <div class="flex justify-between gap-3"><span class="text-muted">โปรแกรม</span><strong id="paymentProgramName">-</strong></div>
+            <div class="flex justify-between gap-3"><span class="text-muted">ระยะเวลา</span><strong id="paymentDuration">-</strong></div>
+          </div>
+          <div class="border-t mt-4 pt-4 flex items-center justify-between" style="border-color: var(--border-color)">
+            <span class="font-semibold">ยอดที่ต้องชำระ</span>
+            <strong id="paymentAmount" class="text-2xl text-[#0E6B6F] dark:text-[#22b2b8] tabular-nums">฿0</strong>
+          </div>
+          <p class="text-[11px] text-muted mt-3">ราคานี้เป็นราคาเพื่อทดสอบระบบเท่านั้น สามารถปรับราคาให้ตรงกับร้านจริงได้ภายหลัง</p>
+        </section>
+
+        <section>
+          <h4 class="font-bold text-sm mb-3">เลือกวิธีชำระเงิน</h4>
+          <div class="space-y-2" id="paymentMethodOptions">
+            <button type="button" data-payment-method="promptpay" onclick="selectPaymentMethod('promptpay')" class="payment-method w-full p-3 rounded-2xl border text-left flex items-center gap-3 transition-all">
+              <span class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center font-bold text-xs">QR</span>
+              <span class="flex-1"><span class="block text-sm font-semibold">PromptPay / QR</span><span class="block text-[11px] text-muted">แสดง QR จำลอง</span></span>
+              <span class="payment-check text-[#0E6B6F] font-bold">✓</span>
+            </button>
+            <button type="button" data-payment-method="cash" onclick="selectPaymentMethod('cash')" class="payment-method w-full p-3 rounded-2xl border text-left flex items-center gap-3 transition-all">
+              <span class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg">฿</span>
+              <span class="flex-1"><span class="block text-sm font-semibold">เงินสด</span><span class="block text-[11px] text-muted">ชำระที่เคาน์เตอร์ (ทดลอง)</span></span>
+              <span class="payment-check text-[#0E6B6F] font-bold hidden">✓</span>
+            </button>
+            <button type="button" data-payment-method="wallet" onclick="selectPaymentMethod('wallet')" class="payment-method w-full p-3 rounded-2xl border text-left flex items-center gap-3 transition-all">
+              <span class="w-10 h-10 rounded-xl bg-violet-100 text-violet-700 flex items-center justify-center text-lg">▣</span>
+              <span class="flex-1"><span class="block text-sm font-semibold">กระเป๋าเงิน (Wallet)</span><span class="block text-[11px] text-muted">จำลองการชำระผ่าน Wallet</span></span>
+              <span class="payment-check text-[#0E6B6F] font-bold hidden">✓</span>
+            </button>
+          </div>
+          <div id="paymentMethodDetail" class="mt-3 p-3 rounded-2xl surface-subtle border min-h-[110px] flex items-center justify-center text-center">
+            <div>
+              <div class="w-20 h-20 mx-auto rounded-xl bg-white border-4 border-slate-900 flex items-center justify-center text-slate-900 font-black text-2xl mb-2">QR</div>
+              <p class="text-xs font-semibold">QR Code สำหรับสาธิตเท่านั้น</p>
+              <p class="text-[10px] text-muted">ไม่สามารถใช้โอนเงินจริงได้</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="rounded-2xl border border-amber-200 bg-amber-50 text-amber-900 p-3 mt-4 text-xs leading-relaxed">
+        <strong>หมายเหตุ:</strong> ระบบนี้เป็นการชำระเงินจำลอง ไม่มีการเชื่อมต่อธนาคาร ไม่ตัดเงินจริง และไม่ต้องกรอกเลขบัตรหรือข้อมูลทางการเงิน
+      </div>
+
+      <div class="flex flex-col-reverse sm:flex-row gap-2.5 mt-5">
+        <button type="button" onclick="backToProgramSelection()" class="flex-1 py-3 rounded-2xl border surface-subtle font-semibold text-sm hover:opacity-90">ย้อนกลับไปเลือกโปรแกรม</button>
+        <button type="button" onclick="confirmDemoPayment()" class="flex-1 py-3 rounded-2xl bg-[#0E4F52] hover:bg-[#0E6B6F] text-white font-semibold text-sm shadow-md transition-all active:scale-[0.99]">ยืนยันการชำระเงิน (ทดลอง)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: COMPLETION ALERT                                             -->
   <!-- ===================================================================== -->
   <div id="completionModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/55 backdrop-blur-sm">
     <div class="surface-card rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl border">
@@ -706,10 +783,10 @@
     // PART 2: WASHTRACK DASHBOARD LOGIC (6 Machines)
     // =========================================================================
     const PRESET_PROGRAMS = [
-      { id: 'quick', name: 'ซักด่วน', durationSec: 15 * 60, badge: '15 นาที', desc: 'ผ้าน้อย ซักเร็วทันใจ' },
-      { id: 'normal', name: 'ซักปกติ', durationSec: 40 * 60, badge: '40 นาที', desc: 'เสื้อผ้าใส่ประจำวัน' },
-      { id: 'delicate', name: 'ถนอมผ้า', durationSec: 50 * 60, badge: '50 นาที', desc: 'ผ้าบาง ผ้าสีอ่อน' },
-      { id: 'blanket', name: 'ผ้าห่ม', durationSec: 60 * 60, badge: '60 นาที', desc: 'ผ้านวม ผ้าปูที่นอน' },
+      { id: 'quick', name: 'ซักด่วน', durationSec: 15 * 60, badge: '15 นาที', desc: 'ผ้าน้อย ซักเร็วทันใจ', price: 20 },
+      { id: 'normal', name: 'ซักปกติ', durationSec: 40 * 60, badge: '40 นาที', desc: 'เสื้อผ้าใส่ประจำวัน', price: 30 },
+      { id: 'delicate', name: 'ถนอมผ้า', durationSec: 50 * 60, badge: '50 นาที', desc: 'ผ้าบาง ผ้าสีอ่อน', price: 35 },
+      { id: 'blanket', name: 'ผ้าห่ม', durationSec: 60 * 60, badge: '60 นาที', desc: 'ผ้านวม ผ้าปูที่นอน', price: 50 },
     ];
 
     function createDefaultWashState() {
@@ -718,12 +795,12 @@
         soundEnabled: true,
         filter: 'all', // all | idle | running | completed
         machines: [
-          { id: 1, name: 'เครื่องที่ 1', type: 'ฝาหน้า', capacity: '8 กก.', programName: 'ซักปกติ', totalSeconds: 40 * 60, remainingSeconds: 40 * 60, status: 'idle', endTime: null, bookedBy: null },
-          { id: 2, name: 'เครื่องที่ 2', type: 'ฝาหน้า', capacity: '10 กก.', programName: 'ซักปกติ', totalSeconds: 40 * 60, remainingSeconds: 18 * 60 + 30, status: 'running', endTime: now + (18 * 60 + 30) * 1000, bookedBy: 'คุณนภัส' },
-          { id: 3, name: 'เครื่องที่ 3', type: 'ฝาบน', capacity: '10 กก.', programName: 'ซักด่วน', totalSeconds: 15 * 60, remainingSeconds: 15 * 60, status: 'idle', endTime: null, bookedBy: null },
-          { id: 4, name: 'เครื่องที่ 4', type: 'ฝาหน้า', capacity: '12 กก.', programName: 'ถนอมผ้า', totalSeconds: 50 * 60, remainingSeconds: 50 * 60, status: 'idle', endTime: null, bookedBy: null },
-          { id: 5, name: 'เครื่องที่ 5', type: 'ฝาหน้า', capacity: '15 กก.', programName: 'ผ้าห่ม', totalSeconds: 60 * 60, remainingSeconds: 9 * 60 + 15, status: 'running', endTime: now + (9 * 60 + 15) * 1000, bookedBy: 'คุณธนา' },
-          { id: 6, name: 'เครื่องที่ 6', type: 'ฝาบน', capacity: '15 กก.', programName: 'ซักด่วน', totalSeconds: 15 * 60, remainingSeconds: 15 * 60, status: 'idle', endTime: null, bookedBy: null },
+          { id: 1, name: 'เครื่องที่ 1', type: 'ฝาหน้า', capacity: '8 กก.', programName: 'ซักปกติ', totalSeconds: 40 * 60, remainingSeconds: 40 * 60, status: 'idle', endTime: null, bookedBy: null, bookedByUserId: null },
+          { id: 2, name: 'เครื่องที่ 2', type: 'ฝาหน้า', capacity: '10 กก.', programName: 'ซักปกติ', totalSeconds: 40 * 60, remainingSeconds: 18 * 60 + 30, status: 'running', endTime: now + (18 * 60 + 30) * 1000, bookedBy: 'คุณนภัส', bookedByUserId: null },
+          { id: 3, name: 'เครื่องที่ 3', type: 'ฝาบน', capacity: '10 กก.', programName: 'ซักด่วน', totalSeconds: 15 * 60, remainingSeconds: 15 * 60, status: 'idle', endTime: null, bookedBy: null, bookedByUserId: null },
+          { id: 4, name: 'เครื่องที่ 4', type: 'ฝาหน้า', capacity: '12 กก.', programName: 'ถนอมผ้า', totalSeconds: 50 * 60, remainingSeconds: 50 * 60, status: 'idle', endTime: null, bookedBy: null, bookedByUserId: null },
+          { id: 5, name: 'เครื่องที่ 5', type: 'ฝาหน้า', capacity: '15 กก.', programName: 'ผ้าห่ม', totalSeconds: 60 * 60, remainingSeconds: 9 * 60 + 15, status: 'running', endTime: now + (9 * 60 + 15) * 1000, bookedBy: 'คุณธนา', bookedByUserId: null },
+          { id: 6, name: 'เครื่องที่ 6', type: 'ฝาบน', capacity: '15 กก.', programName: 'ซักด่วน', totalSeconds: 15 * 60, remainingSeconds: 15 * 60, status: 'idle', endTime: null, bookedBy: null, bookedByUserId: null },
         ],
         history: [
           {
@@ -766,6 +843,8 @@
     let washState = loadWashState();
     let startModalMachineId = null;
     let selectedModalPresetId = 'normal';
+    let pendingWashOrder = null;
+    let selectedPaymentMethod = 'promptpay';
     let completedModalMachineId = null;
     let audioCtx = null;
 
@@ -960,18 +1039,156 @@
               <span class="text-sm font-bold ${active ? 'text-[#0E4F52] dark:text-[#22b2b8]' : ''}">${p.name}</span>
               <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${active ? 'bg-[#0E4F52] text-white' : 'surface-card text-muted'}">${p.badge}</span>
             </div>
-            <p class="text-[11px] text-muted">${p.desc}</p>
+            <div class="flex items-center justify-between mt-2 gap-2">
+              <p class="text-[11px] text-muted">${p.desc}</p>
+              <span class="text-xs font-bold text-[#0E6B6F] dark:text-[#22b2b8] whitespace-nowrap">฿${p.price}</span>
+            </div>
           </button>
         `;
       }).join('');
     }
 
+    function getPaymentMethodLabel(method) {
+      const labels = {
+        promptpay: 'PromptPay / QR (ทดลอง)',
+        cash: 'เงินสด (ทดลอง)',
+        wallet: 'Wallet (ทดลอง)'
+      };
+      return labels[method] || 'ไม่ระบุ';
+    }
+
+    function openPaymentModal(order) {
+      pendingWashOrder = order;
+      selectedPaymentMethod = 'promptpay';
+
+      document.getElementById('paymentMachineName').textContent = order.machineName;
+      document.getElementById('paymentProgramName').textContent = order.programName;
+      document.getElementById('paymentDuration').textContent = formatMMSS(order.totalSeconds);
+      document.getElementById('paymentAmount').textContent = `฿${order.price}`;
+
+      // Hide program selection but keep its selection in memory for the Back button.
+      const startModal = document.getElementById('startModal');
+      startModal.classList.add('hidden');
+      startModal.classList.remove('flex');
+
+      renderPaymentMethod();
+      const modal = document.getElementById('paymentModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function renderPaymentMethod() {
+      document.querySelectorAll('.payment-method').forEach(button => {
+        const active = button.dataset.paymentMethod === selectedPaymentMethod;
+        button.classList.toggle('is-selected', active);
+        const check = button.querySelector('.payment-check');
+        if (check) check.classList.toggle('hidden', !active);
+      });
+
+      const detail = document.getElementById('paymentMethodDetail');
+      if (selectedPaymentMethod === 'promptpay') {
+        detail.innerHTML = `
+          <div>
+            <div class="w-20 h-20 mx-auto rounded-xl bg-white border-4 border-slate-900 flex items-center justify-center text-slate-900 font-black text-2xl mb-2">QR</div>
+            <p class="text-xs font-semibold">QR Code สำหรับสาธิตเท่านั้น</p>
+            <p class="text-[10px] text-muted">ไม่สามารถใช้โอนเงินจริงได้</p>
+          </div>`;
+      } else if (selectedPaymentMethod === 'cash') {
+        detail.innerHTML = `
+          <div class="text-center">
+            <div class="text-3xl mb-1">฿</div>
+            <p class="text-xs font-semibold">เงินสดที่เคาน์เตอร์</p>
+            <p class="text-[10px] text-muted">ตัวอย่างการบันทึกรายการเงินสด ไม่ได้ยืนยันการรับเงินจริง</p>
+          </div>`;
+      } else {
+        detail.innerHTML = `
+          <div class="text-center">
+            <div class="text-3xl mb-1">▣</div>
+            <p class="text-xs font-semibold">กระเป๋าเงินทดลอง</p>
+            <p class="text-[10px] text-muted">จำลองผลการชำระเงิน โดยไม่หักยอดเงินจริง</p>
+          </div>`;
+      }
+    }
+
+    function selectPaymentMethod(method) {
+      if (!['promptpay', 'cash', 'wallet'].includes(method)) return;
+      selectedPaymentMethod = method;
+      renderPaymentMethod();
+    }
+
+    function hidePaymentModal() {
+      const modal = document.getElementById('paymentModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function backToProgramSelection() {
+      hidePaymentModal();
+      const modal = document.getElementById('startModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function cancelPayment() {
+      hidePaymentModal();
+      pendingWashOrder = null;
+      closeStartModal();
+      showToast('ยกเลิกขั้นตอนชำระเงินแล้ว');
+    }
+
+    function confirmDemoPayment() {
+      if (!pendingWashOrder) {
+        showToast('ไม่พบรายการชำระเงิน กรุณาเลือกโปรแกรมใหม่');
+        hidePaymentModal();
+        return;
+      }
+
+      const m = washState.machines.find(x => x.id === pendingWashOrder.machineId);
+      if (!m || m.status !== 'idle') {
+        showToast('เครื่องนี้ไม่พร้อมใช้งานแล้ว กรุณาเลือกเครื่องใหม่');
+        hidePaymentModal();
+        pendingWashOrder = null;
+        closeStartModal();
+        renderAll();
+        return;
+      }
+
+      if (washState.soundEnabled && !audioCtx) {
+        try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {}
+      }
+
+      // DEMO ONLY: record a simulated successful payment. No bank or payment gateway is called.
+      m.programName = pendingWashOrder.programName;
+      m.totalSeconds = pendingWashOrder.totalSeconds;
+      m.remainingSeconds = pendingWashOrder.totalSeconds;
+      m.status = 'running';
+      m.endTime = Date.now() + pendingWashOrder.totalSeconds * 1000;
+      m.bookedBy = currentSession?.name || 'ผู้ใช้งาน';
+      // Store the account ID so only the account that started this wash can cancel it.
+      m.bookedByUserId = currentSession?.userId || null;
+      m.price = pendingWashOrder.price;
+      m.paymentMethod = selectedPaymentMethod;
+      m.paymentStatus = 'paid-demo';
+      m.transactionId = 'DEMO-' + Date.now().toString().slice(-8);
+      m.paidAt = Date.now();
+
+      const amount = pendingWashOrder.price;
+      const methodLabel = getPaymentMethodLabel(selectedPaymentMethod);
+      saveWashState();
+      hidePaymentModal();
+      pendingWashOrder = null;
+      startModalMachineId = null;
+      renderAll();
+      showToast(`ชำระเงินจำลอง ฿${amount} ผ่าน ${methodLabel} สำเร็จ และเริ่มซักแล้ว`);
+    }
+
     function confirmStartFromModal() {
       const m = washState.machines.find(x => x.id === startModalMachineId);
-      if (!m) return;
+      if (!m || m.status !== 'idle') return;
 
       let programName = 'ซักปกติ';
       let totalSeconds = 40 * 60;
+      let price = 30;
 
       if (selectedModalPresetId === 'custom') {
         const mins = Math.max(0, parseInt(document.getElementById('customMinutesInput').value || '0', 10));
@@ -982,38 +1199,58 @@
           return;
         }
         programName = 'กำหนดเอง';
+        price = Math.max(10, Math.ceil(totalSeconds / 60));
       } else {
         const p = PRESET_PROGRAMS.find(x => x.id === selectedModalPresetId);
         if (p) {
           programName = p.name;
           totalSeconds = p.durationSec;
+          price = p.price;
         }
       }
 
-      if (washState.soundEnabled && !audioCtx) {
-        try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {}
-      }
+      openPaymentModal({
+        machineId: m.id,
+        machineName: `${m.name} (${m.capacity})`,
+        programName,
+        totalSeconds,
+        price
+      });
+    }
 
-      m.programName = programName;
-      m.totalSeconds = totalSeconds;
-      m.remainingSeconds = totalSeconds;
-      m.status = 'running';
-      m.endTime = Date.now() + totalSeconds * 1000;
-      m.bookedBy = currentSession?.name || 'ผู้ใช้งาน';
+    // ตรวจสอบว่าเครื่องนี้ถูกจองโดยบัญชีที่กำลังเข้าสู่ระบบอยู่หรือไม่
+    function isMachineOwner(machine) {
+      return Boolean(
+        currentSession?.userId &&
+        machine?.bookedByUserId &&
+        String(machine.bookedByUserId) === String(currentSession.userId)
+      );
+    }
 
-      saveWashState();
-      closeStartModal();
-      renderAll();
-      showToast(`เริ่มซัก ${m.name} (${programName}) แล้ว`);
+    function clearMachineBooking(machine) {
+      machine.status = 'idle';
+      machine.endTime = null;
+      machine.bookedBy = null;
+      machine.bookedByUserId = null;
+      machine.remainingSeconds = machine.totalSeconds;
+      machine.price = null;
+      machine.paymentMethod = null;
+      machine.paymentStatus = null;
+      machine.transactionId = null;
+      machine.paidAt = null;
     }
 
     function cancelMachine(machineId) {
       const m = washState.machines.find(x => x.id === machineId);
-      if (!m) return;
-      m.status = 'idle';
-      m.endTime = null;
-      m.bookedBy = null;
-      m.remainingSeconds = m.totalSeconds;
+      if (!m || m.status !== 'running') return;
+
+      // ตรวจสิทธิ์ที่ฟังก์ชันด้วย ป้องกันการเรียกจาก console หรือปุ่มเก่า
+      if (!isMachineOwner(m)) {
+        showToast('คุณไม่มีสิทธิ์ยกเลิกเครื่องนี้ เพราะเป็นรายการของผู้ใช้อื่น');
+        return;
+      }
+
+      clearMachineBooking(m);
       saveWashState();
       renderAll();
       showToast(`ยกเลิกการใช้งาน ${m.name} แล้ว`);
@@ -1021,14 +1258,19 @@
 
     function pickupMachine(machineId) {
       const m = washState.machines.find(x => x.id === machineId);
-      if (!m) return;
-      m.status = 'idle';
-      m.endTime = null;
-      m.bookedBy = null;
-      m.remainingSeconds = m.totalSeconds;
+      if (!m || m.status !== 'completed') return false;
+
+      // รับผ้าได้เฉพาะบัญชีที่เป็นเจ้าของรายการซักเท่านั้น
+      if (!isMachineOwner(m)) {
+        showToast('คุณไม่มีสิทธิ์รับผ้าจากเครื่องนี้ เพราะเป็นรายการของผู้ใช้อื่น');
+        return false;
+      }
+
+      clearMachineBooking(m);
       saveWashState();
       renderAll();
       showToast(`รับผ้าจาก ${m.name} แล้ว เครื่องพร้อมใช้งาน`);
+      return true;
     }
 
     function completeMachine(m) {
@@ -1042,7 +1284,11 @@
         programName: m.programName,
         userName: m.bookedBy || 'ผู้ใช้งาน',
         finishedAt: Date.now(),
-        durationSec: m.totalSeconds
+        durationSec: m.totalSeconds,
+        price: m.price ?? null,
+        paymentMethod: m.paymentMethod ?? null,
+        paymentStatus: m.paymentStatus ?? null,
+        transactionId: m.transactionId ?? null
       });
       if (washState.history.length > 20) washState.history = washState.history.slice(0, 20);
 
@@ -1053,6 +1299,9 @@
     }
 
     function showCompletionModal(m) {
+      // ไม่เปิดหน้าต่างรับผ้าให้บัญชีที่ไม่ได้เป็นเจ้าของรายการ
+      if (!m || m.status !== 'completed' || !isMachineOwner(m)) return;
+
       completedModalMachineId = m.id;
       document.getElementById('modalMachineName').textContent = `${m.name} ซักเสร็จแล้ว`;
       document.getElementById('modalProgramText').textContent = `โปรแกรม "${m.programName}" (${m.capacity}) • จองโดย ${m.bookedBy || 'ผู้ใช้งาน'} • เสร็จเวลา ${formatTimeHHMM(Date.now())}`;
@@ -1065,11 +1314,19 @@
       const modal = document.getElementById('completionModal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
+      completedModalMachineId = null;
     }
 
     function pickupFromModal() {
-      if (completedModalMachineId) pickupMachine(completedModalMachineId);
-      closeCompletionModal();
+      if (!completedModalMachineId) {
+        closeCompletionModal();
+        return;
+      }
+
+      // pickupMachine ตรวจเจ้าของซ้ำอีกชั้น
+      if (pickupMachine(completedModalMachineId)) {
+        closeCompletionModal();
+      }
     }
 
     function clearHistory() {
@@ -1178,6 +1435,7 @@
 
       grid.innerHTML = filtered.map(m => {
         const stage = getStageInfo(m);
+        const isOwner = isMachineOwner(m);
         const progress = m.totalSeconds > 0 ? Math.min(1, Math.max(0, (m.totalSeconds - m.remainingSeconds) / m.totalSeconds)) : 0;
         const pct = m.status === 'completed' ? 100 : (m.status === 'idle' ? 0 : Math.round(progress * 100));
         const dashOffset = circumference * (1 - pct / 100);
@@ -1241,6 +1499,11 @@
                   </svg>
                   ผู้จอง: <span class="font-semibold">${m.bookedBy || 'ผู้ใช้งาน'}</span>
                 </div>
+                ${m.paymentStatus === 'paid-demo' ? `
+                  <div class="mt-2 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
+                    ชำระแล้ว ฿${m.price} • ${getPaymentMethodLabel(m.paymentMethod)}
+                  </div>
+                ` : ''}
               </div>
             `}
 
@@ -1251,17 +1514,25 @@
                   class="w-full py-2.5 rounded-2xl bg-[#0E4F52] hover:bg-[#0E6B6F] text-white font-semibold text-sm shadow-sm transition-all active:scale-95">
                   เลือกโปรแกรม &amp; เริ่มซัก
                 </button>
-              ` : m.status === 'running' ? `
+              ` : m.status === 'running' ? (isOwner ? `
                 <button onclick="cancelMachine(${m.id})"
                   class="w-full py-2.5 rounded-2xl surface-subtle hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/40 dark:hover:text-rose-300 font-semibold text-sm transition-all active:scale-95">
                   หยุด / ยกเลิกการซัก
                 </button>
               ` : `
+                <div class="w-full py-2.5 rounded-2xl surface-subtle text-muted text-center font-semibold text-xs border">
+                  กำลังใช้งานโดยผู้อื่น • ยกเลิกไม่ได้
+                </div>
+              `) : m.status === 'completed' ? (isOwner ? `
                 <button onclick="pickupMachine(${m.id})"
                   class="w-full py-2.5 rounded-2xl bg-amber-600 hover:bg-amber-700 text-white font-semibold text-sm shadow-sm transition-all active:scale-95">
                   เสร็จสิ้น / รับผ้าแล้ว
                 </button>
-              `}
+              ` : `
+                <div class="w-full py-2.5 rounded-2xl surface-subtle text-muted text-center font-semibold text-xs border">
+                  ซักเสร็จแล้ว • รับผ้าได้เฉพาะเจ้าของรายการ
+                </div>
+              `) : ''}
             </div>
           </div>
         `;
@@ -1288,6 +1559,7 @@
             <div>
               <div class="text-sm font-semibold">${item.machineName}</div>
               <div class="text-xs text-muted">โปรแกรม: ${item.programName} • โดย ${item.userName || 'ผู้ใช้งาน'}</div>
+              ${item.paymentStatus === 'paid-demo' ? `<div class="text-[11px] text-emerald-700 dark:text-emerald-300 mt-0.5">ชำระ ฿${item.price} • ${getPaymentMethodLabel(item.paymentMethod)}</div>` : ''}
             </div>
           </div>
           <div class="text-xs font-medium text-muted surface-subtle px-2.5 py-1 rounded-lg border whitespace-nowrap">
